@@ -1182,7 +1182,6 @@ section.pq .wrap .by{text-align:left !important;text-transform:none !important;l
 @media(min-width:761px){
   #pgrid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important}
   #pgrid .pcard{grid-column:auto!important;width:auto!important;max-width:none!important}
-  #pgrid .pcard:first-child{grid-column:1/-1!important}
 }
 #skills{margin-top:26px}
 .alsoused{margin-top:24px;color:var(--fg-dim);font-size:.92rem}
@@ -1367,17 +1366,16 @@ window.addEventListener('wheel',end,{once:true,passive:true});window.addEventLis
     <div class="sg"><h3>AI &amp; Automation</h3>
       <ul class="proof">
         <li><b>LLM integration · Anthropic &amp; OpenAI APIs</b><span>Partner Recap Generator, AI Recipe Tool</span></li>
-        <li><b>Model evaluation · precision, recall, F1</b><span>Syllabus Extraction Harness</span></li>
         <li><b>n8n workflows</b><span>Telegram Assistant, North Star Signals</span></li>
         <li><b>REST APIs · Salesforce, HubSpot, Apollo, Clay</b><span>North Star Signals</span></li>
       </ul>
     </div>
     <div class="sg"><h3>Software &amp; Data</h3>
       <ul class="proof">
-        <li><b>Python · pandas, Pydantic</b><span>Syllabus Extraction Harness, Partner Recap Generator</span></li>
+        <li><b>Python · pandas, Pydantic</b><span>Partner Recap Generator</span></li>
         <li><b>Next.js &amp; TypeScript</b><span>Fleet Platform, Luxe Decor, LinkedIn Engine</span></li>
         <li><b>PostgreSQL &amp; Supabase</b><span>Fleet Platform, Luxe Decor, LinkedIn Engine</span></li>
-        <li><b>GitHub Actions &amp; automated testing</b><span>Syllabus Extraction Harness, Fleet Platform</span></li>
+        <li><b>GitHub Actions &amp; automated testing</b><span>Fleet Platform</span></li>
       </ul>
     </div>
   </div>
@@ -1456,11 +1454,9 @@ window.addEventListener('wheel',end,{once:true,passive:true});window.addEventLis
   <div class="filters stag rv d1" id="filters">
     <button class="filter active" data-f="all">All</button>
     <button class="filter" data-f="ai">AI &amp; Automation</button>
-    <button class="filter" data-f="data">Data &amp; Evaluation</button>
     <button class="filter" data-f="web">Full-Stack</button>
   </div>
   <div class="pgrid stag rv d2" id="pgrid">
-    <article class="pcard" data-cat="data"><div class="tag">Developer · AI evaluation</div><h3>Syllabus Extraction &amp; Evaluation Harness</h3><p>Turns unstructured syllabi into structured records, then scores the output against hand-labeled ground truth from three real syllabi. The published baseline is F1 0.53 with 94% date accuracy, and prose-format syllabi are the failure mode to fix next. A CI pipeline reruns the suite on every push and fails the build if accuracy drops below set thresholds.</p><div class="st"><span>Python</span><span>Precision / recall / F1</span><span>GitHub Actions</span></div></article>
     <article class="pcard" data-cat="web"><div class="tag">Full-Stack · In progress</div><h3>Abdirahman USA — Fleet Management Platform</h3><p>A platform for commercial trucking that covers vehicles, drivers, repairs, maintenance, invoices and expenses, with a phone portal where drivers log mileage and report issues. Row-level security keeps each company’s data separate, and duplicate invoices are caught on upload. Phase 1 is deployed with demo data and still being built.</p><div class="st"><span>Next.js</span><span>TypeScript</span><span>Supabase</span><span>PostgreSQL</span><span>Playwright</span></div><div class="plinks"><a class="plink" href="https://abdirahman-usa.vercel.app" target="_blank" rel="noopener">Visit the live site</a></div></article>
     <article class="pcard" data-cat="ai"><div class="tag">Lead Developer · Full-Stack</div><h3>LinkedIn Engine — Replacing a Per-Seat SaaS Vendor</h3><p>Led development of an internal outreach platform at North Star Signals that replaced HeyReach and eliminated its per-sender pricing. Built the authentication, relational schema, API routes, admin dashboard, and lead-import workflows — shipped end to end through iterative QA with a dedicated tester. Now runs ten sender accounts in production.</p><div class="st"><span>Next.js 14</span><span>TypeScript</span><span>Supabase</span><span>Clerk Auth</span><span>Tailwind</span></div><div class="plinks"><a class="plink" href="https://northstarsignals.io/work/linkedin-engine" target="_blank" rel="noopener">Read the case study</a></div></article>
     <article class="pcard" data-cat="web"><div class="tag">Lead Developer · Full-Stack</div><h3>Luxe Decor — Booking &amp; Deposit System</h3><p>Website and booking system designed and deployed for a family event decor business. An instant quote calculator returns a price range with a line-item breakdown; an availability calendar blocks dates that are already booked; deposits are collected through Stripe Checkout; and a phone-friendly admin dashboard lets the owners change booking status, block dates, and export to CSV. Quotes are recomputed server-side, so a price submitted by the browser is never trusted. Mobile Lighthouse: 90–98 performance and 100 accessibility across every public page, with reduced-motion support throughout.</p><div class="st"><span>Next.js 14</span><span>TypeScript</span><span>Supabase</span><span>Stripe</span><span>Tailwind</span><span>Vercel</span></div><div class="plinks"><a class="plink" href="https://luxe-decor-zeta.vercel.app" target="_blank" rel="noopener">Visit the live site</a></div></article>
