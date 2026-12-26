@@ -1,5 +1,5 @@
 .page {
-  max-width: 76rem;
+  max-width: 88rem;
   margin: 0 auto;
   padding: 0 clamp(1.25rem, 5vw, 3rem) var(--spacing-20);
 }
@@ -9,9 +9,10 @@
 }
 
 .page h2 {
-  font-size: clamp(2.25rem, 4.5vw, 3.25rem);
-  line-height: 1.05;
-  letter-spacing: -0.02em;
+  font-size: clamp(2.5rem, 6vw, 5rem);
+  line-height: 0.98;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
   font-weight: 700;
   margin: 0 0 var(--spacing-8);
 }

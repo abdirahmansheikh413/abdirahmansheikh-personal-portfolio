@@ -11,6 +11,8 @@ export type Project = {
   short: string;
   story: string;
   tools: string[];
+  /** Drawn in signal lines where there is no screenshot to show. */
+  word?: string;
   link?: { href: string; label: string };
   image?: { src: string; alt: string; width: number; height: number };
 };
@@ -28,6 +30,12 @@ const projects: Project[] = [
     story:
       "A platform for commercial trucking that covers vehicles, drivers, repairs, maintenance, invoices and expenses, with a phone portal where drivers log mileage and report issues. Row-level security keeps each company’s data separate, and duplicate invoices are caught on upload.",
     tools: ["Next.js", "TypeScript", "Supabase", "PostgreSQL", "Playwright"],
+    image: {
+      src: "/_cdn/static/shot-novmack.jpg",
+      alt: "NovMack USA home page: the headline Keep Your Fleet Moving above a blue and white semi-truck",
+      width: 1262,
+      height: 790,
+    },
     link: { href: "https://novmack-usa.vercel.app", label: "Visit the live site" },
   },
   {
@@ -41,6 +49,7 @@ const projects: Project[] = [
     story:
       "Led development of an internal outreach platform at North Star Signals that replaced HeyReach and eliminated its per-sender pricing. Built the authentication, relational schema, API routes, admin dashboard and lead-import workflows, shipped end to end through iterative QA with a dedicated tester. Now runs ten sender accounts in production.",
     tools: ["Next.js 14", "TypeScript", "Supabase", "Clerk Auth", "Tailwind"],
+    word: "Outreach",
     link: { href: "https://northstarsignals.io/work/linkedin-engine", label: "Read the case study" },
   },
   {
@@ -55,6 +64,12 @@ const projects: Project[] = [
     story:
       "Website and booking system designed and deployed for a family event decor business. An instant quote calculator returns a price range with a line-item breakdown; an availability calendar blocks dates that are already booked; deposits are collected through Stripe Checkout; and a phone-friendly admin dashboard lets the owners change booking status, block dates and export to CSV. Quotes are recomputed server-side, so a price submitted by the browser is never trusted. Mobile Lighthouse: 90–98 performance and 100 accessibility across every public page, with reduced-motion support throughout.",
     tools: ["Next.js 14", "TypeScript", "Supabase", "Stripe", "Tailwind", "Vercel"],
+    image: {
+      src: "/_cdn/static/shot-luxe.jpg",
+      alt: "Luxe Decor instant quote page: event type and guest count on the left, a priced estimate on the right",
+      width: 1262,
+      height: 790,
+    },
     link: { href: "https://luxe-decor-zeta.vercel.app", label: "Visit the live site" },
   },
   {
@@ -68,6 +83,12 @@ const projects: Project[] = [
     story:
       "Turns a sponsor’s season data into a recap, a renewal brief and a slide deck, then ranks which renewals need attention first. Python computes every number before the model sees it, and the AI response is checked against a fixed schema, so the model writes the prose but never does the math. All sample data is synthetic.",
     tools: ["Python", "Anthropic API", "Pydantic", "pandas"],
+    image: {
+      src: "/_cdn/static/shot-recap.jpg",
+      alt: "AI Partner Recap Generator page with its sample data notice and totals for six synthetic partners",
+      width: 1262,
+      height: 790,
+    },
     link: { href: "https://abdirahmansheikh413.github.io/partner-recap-generator/", label: "Visit the live site" },
   },
   {
@@ -99,6 +120,7 @@ const projects: Project[] = [
     story:
       "A Python tool that turns the ingredients you have on hand into recipe suggestions using the OpenAI API, with dietary filters for different needs.",
     tools: ["Python", "OpenAI API", "HTML/CSS"],
+    word: "Recipes",
   },
 ];
 
@@ -117,7 +139,7 @@ export const siteData = {
     ["Looking for", "Full-time roles and internships in cloud automation, solutions engineering, AI development or technical analysis"],
     ["Graduating", "August 2027, B.B.A. in Computer Information Systems, Georgia State University"],
     ["Working now", "Junior GTM Engineer at North Star Signals, promoted from intern"],
-    ["Based in", "Atlanta. Open to Washington, D.C. and relocation"],
+    ["Based in", "Atlanta, and open to relocation"],
   ],
   reasons: [
     {

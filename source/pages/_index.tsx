@@ -4,6 +4,7 @@ import { ApproachLine } from "../components/ApproachLine";
 import { Button } from "../components/Button";
 import { PatchPanel } from "../components/PatchPanel";
 import { Row } from "../components/Row";
+import { SignalHero } from "../components/SignalHero";
 import { siteData } from "../helpers/siteData";
 import styles from "./_index.module.css";
 
@@ -16,9 +17,10 @@ const IndexPage = () => (
     />
 
     <section className={styles.hero}>
-      <div className={styles.wrap}>
-        <div className={styles.intro}>
-          <h1>I connect the systems a business already runs on.</h1>
+      <SignalHero />
+      <div className={styles.intro}>
+        <h1>I connect the systems a business already runs on.</h1>
+        <div>
           <p>
             <strong>AI, automation and systems integration.</strong> Computer Information Systems at Georgia State,
             concentrating in Digital Innovation &amp; Business Transformation.
@@ -38,8 +40,12 @@ const IndexPage = () => (
             </Button>
           </div>
         </div>
-        <PatchPanel />
       </div>
+    </section>
+
+    <section className={`${styles.section} ${styles.panel}`}>
+      <h2>Pick a job. See what I built for it.</h2>
+      <PatchPanel />
     </section>
 
     <section className={styles.glance} aria-label="At a glance">
@@ -92,17 +98,17 @@ const IndexPage = () => (
       </div>
     </section>
 
-    <section className={`${styles.section} ${styles.quote}`}>
+    <section className={styles.quote}>
       <blockquote>
         I spent an earlier part of my life learning how to adapt to systems that weren’t built for me. Now I build
         systems that adapt to people.
       </blockquote>
       <p>The thread through everything I build</p>
       <div className={styles.actions}>
-        <Button asChild size="lg">
+        <Button asChild size="lg" variant="outline">
           <Link to="/contact">Get in touch</Link>
         </Button>
-        <Button asChild size="lg" variant="outline">
+        <Button asChild size="lg" variant="ghost" className={styles.ghost}>
           <Link to="/story">Read my story</Link>
         </Button>
       </div>

@@ -10,11 +10,11 @@ const ContactPage = () => (
       name="description"
       content="Get in touch with Abdirahman Sheikh about full-time roles and internships in cloud automation, solutions engineering and AI development."
     />
-    <PageHeader title="Let’s build something">
+    <PageHeader word="Hello" title="Let’s build something">
       <p>
         I’m looking for full-time roles and internships where I can build with AI, automation and business systems: cloud
-        automation, solutions engineering, AI development or technical analyst work. Based in Atlanta and graduating
-        August 2027. Open to Washington, D.C. and relocation.
+        automation, solutions engineering, AI development or technical analyst work. Based in Atlanta and open
+        to relocation. Graduating August 2027.
       </p>
     </PageHeader>
     <div className={styles.page}>

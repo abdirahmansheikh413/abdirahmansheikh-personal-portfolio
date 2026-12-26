@@ -40,6 +40,7 @@
 
 .header .inner,
 .footer .inner {
+  max-width: none;
   padding-block: var(--spacing-6);
   display: flex;
   flex-wrap: wrap;
@@ -95,57 +96,52 @@
 .band {
   background: var(--primary);
   color: var(--on-blue);
-  overflow: hidden;
 }
 
-.band .inner {
-  padding-top: clamp(1.5rem, 4vw, 3.5rem);
+.word {
+  height: clamp(10rem, 34vh, 20rem);
+  padding-inline: clamp(1.25rem, 5vw, 3rem);
 }
 
-.band h1 {
-  font-size: clamp(2.75rem, 7vw, 5rem);
-  line-height: 1;
-  letter-spacing: -0.025em;
+.lede {
+  padding-block: clamp(2rem, 4vw, 3.5rem);
+  max-width: none;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--spacing-4) clamp(2rem, 5vw, 5rem);
+  align-items: end;
+}
+
+.lede h1 {
+  font-size: clamp(2.5rem, 6vw, 5.5rem);
+  line-height: 0.98;
+  letter-spacing: -0.03em;
   font-weight: 700;
-  margin: 0 0 var(--spacing-4);
+  margin: 0;
+  text-wrap: balance;
 }
 
-.band p {
+.tall h1 {
+  font-size: clamp(3.25rem, 11vw, 10rem);
+  line-height: 0.88;
+}
+
+.lede p {
   font-size: 1.1875rem;
   line-height: 1.5;
-  max-width: 42rem;
+  max-width: 40rem;
   margin: 0;
 }
 
-.band svg {
-  display: block;
-  width: 100%;
-  height: clamp(4rem, 8vw, 6rem);
-}
-
-.band path {
-  fill: none;
-  stroke: var(--on-blue-quiet);
-  stroke-width: 4;
-  vector-effect: non-scaling-stroke;
-}
-
-.band svg {
-  animation: draw 1100ms ease-out;
-}
-
-@keyframes draw {
-  from {
-    clip-path: inset(0 100% 0 0);
-  }
-  to {
-    clip-path: inset(0 0 0 0);
+@media (max-width: 56rem) {
+  .lede {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
 .footer {
-  border-top: 1px solid var(--border);
-  color: var(--muted-foreground);
+  background: var(--primary);
+  color: var(--on-blue);
 }
 
 .footer p {
@@ -155,21 +151,17 @@
 }
 
 .footer a {
-  color: var(--primary);
+  color: inherit;
   text-underline-offset: 4px;
   padding: var(--spacing-2) 0;
 }
 
 .footer a:focus-visible {
-  outline: 2px solid var(--primary);
+  outline: 2px solid var(--on-blue);
   outline-offset: 2px;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .band svg {
-    animation: none;
-  }
-
   .header nav a {
     transition: none;
   }

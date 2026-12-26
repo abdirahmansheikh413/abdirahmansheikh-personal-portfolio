@@ -10,7 +10,7 @@ const WorkPage = () => (
       name="description"
       content="Abdirahman Sheikh’s experience at North Star Signals and Georgia State, the tools he works with and where he used them, and his education."
     />
-    <PageHeader title="Work">
+    <PageHeader word="Work" title="Where it’s been tested">
       <p>
         CIS student (Digital Innovation) at Georgia State University. I build practical technical solutions: automation
         pipelines, REST API integrations, AI-powered tools and analytics dashboards, with hands-on experience across
@@ -20,7 +20,7 @@ const WorkPage = () => (
 
     <div className={styles.page}>
       <section>
-        <h2>Where it’s been tested</h2>
+        <h2>Experience</h2>
         {siteData.jobs.map((job) => (
           <Row key={job.role} title={job.role} meta={[job.place, job.when]}>
             <ul>

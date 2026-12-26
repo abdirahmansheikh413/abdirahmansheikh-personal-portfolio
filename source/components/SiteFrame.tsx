@@ -1,6 +1,8 @@
 import type { ReactNode } from "react";
 import { Link, NavLink } from "react-router-dom";
 import { siteData } from "../helpers/siteData";
+import { useTuneIn } from "../helpers/useTuneIn";
+import { SignalWord } from "./SignalWord";
 import styles from "./SiteFrame.module.css";
 
 const pages = [
@@ -48,15 +50,22 @@ export const SiteFrame = ({ children }: { children?: ReactNode }) => (
   </div>
 );
 
-/** The blue band that opens every page except Home, with a cable plugging in along its edge. */
-export const PageHeader = ({ title, children }: { title: string; children?: ReactNode }) => (
+const TunedWord = ({ word }: { word: string }) => {
+  const [clarity] = useTuneIn(1700);
+  return <SignalWord word={word} clarity={clarity} />;
+};
+
+/** The blue band that opens every page except Home. Its word tunes in as you arrive. */
+export const PageHeader = ({ title, word, children }: { title: string; word?: string; children?: ReactNode }) => (
   <div className={styles.band}>
-    <div className={styles.inner}>
+    {word && (
+      <div className={styles.word}>
+        <TunedWord word={word} />
+      </div>
+    )}
+    <div className={`${styles.inner} ${styles.lede} ${word ? "" : styles.tall}`}>
       <h1>{title}</h1>
-      {children}
+      <div>{children}</div>
     </div>
-    <svg viewBox="0 0 1200 80" preserveAspectRatio="none" aria-hidden="true">
-      <path d="M0 18 C 260 100 520 -10 760 34 S 1090 78 1200 30" />
-    </svg>
   </div>
 );

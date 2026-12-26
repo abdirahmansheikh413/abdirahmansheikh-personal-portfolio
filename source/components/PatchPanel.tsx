@@ -2,12 +2,13 @@ import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight, Pause, Play } from "lucide-react";
 import { Link } from "react-router-dom";
 import { siteData } from "../helpers/siteData";
+import { SignalWord } from "./SignalWord";
 import styles from "./PatchPanel.module.css";
 
 const projects = siteData.projects;
 /** Right-hand order, so the cables cross the way they do on a real panel. */
 const rightOrder = [2, 0, 4, 1, 5, 3];
-const ROW = 60;
+const ROW = 68;
 const TURN = 3600;
 
 const cable = (index: number, width: number) => {
@@ -63,40 +64,56 @@ export const PatchPanel = ({ className }: { className?: string }) => {
 
   return (
     <div className={`${styles.panel} ${className ?? ""}`}>
-      <div className={styles.heads}>
-        <p>The job</p>
-        <p>What I built for it</p>
-      </div>
-      <div className={styles.bay}>
-        <ul>{projects.map((_, i) => jack(i, "job"))}</ul>
-        <div ref={cables} className={styles.cables}>
-          <svg width={width} height={ROW * projects.length} aria-hidden="true">
-            {projects.map((p, i) => (
-              <path key={p.id} d={cable(i, width)} style={{ animationDelay: `${i * 90}ms` }} />
-            ))}
-            <g key={current.id}>
-              <path className={styles.live} d={cable(active, width)} pathLength={1} />
-              {[0, 0.6, 1.2].map((begin) => (
-                <circle key={begin} r={4} className={styles.pulse}>
-                  <animateMotion dur="1.8s" begin={`${begin}s`} repeatCount="indefinite" path={cable(active, width)} />
-                </circle>
-              ))}
-            </g>
-          </svg>
+      <div className={styles.board}>
+        <div className={styles.heads}>
+          <p>The job</p>
+          <p>What I built for it</p>
         </div>
-        <ul>{rightOrder.map((i) => jack(i, "name"))}</ul>
+        <div className={styles.bay}>
+          <ul>{projects.map((_, i) => jack(i, "job"))}</ul>
+          <div ref={cables} className={styles.cables}>
+            <svg width={width} height={ROW * projects.length} aria-hidden="true">
+              {projects.map((p, i) => (
+                <path key={p.id} d={cable(i, width)} style={{ animationDelay: `${i * 90}ms` }} />
+              ))}
+              <g key={current.id}>
+                <path className={styles.live} d={cable(active, width)} pathLength={1} />
+                {[0, 0.6, 1.2].map((begin) => (
+                  <circle key={begin} r={4} className={styles.pulse}>
+                    <animateMotion
+                      dur="1.8s"
+                      begin={`${begin}s`}
+                      repeatCount="indefinite"
+                      path={cable(active, width)}
+                    />
+                  </circle>
+                ))}
+              </g>
+            </svg>
+          </div>
+          <ul>{rightOrder.map((i) => jack(i, "name"))}</ul>
+        </div>
       </div>
-      <div className={styles.readout} aria-live={playing ? "off" : "polite"}>
-        <p className={styles.name}>{current.name}</p>
-        <p>{current.short}</p>
-        <div className={styles.foot}>
-          <Link to={`/projects#${current.id}`}>
-            How I built it <ArrowUpRight size={18} aria-hidden="true" />
-          </Link>
-          <button type="button" className={styles.toggle} onClick={() => setPlaying(!playing)}>
-            {playing ? <Pause size={16} aria-hidden="true" /> : <Play size={16} aria-hidden="true" />}
-            {playing ? "Pause" : "Play"}
-          </button>
+      <div className={styles.result}>
+        <div key={current.id} className={styles.screen}>
+          {current.image ? (
+            <img src={current.image.src} alt="" width={current.image.width} height={current.image.height} />
+          ) : (
+            <SignalWord word={current.word ?? current.name} clarity={1} inset={0.05} />
+          )}
+        </div>
+        <div className={styles.readout} aria-live={playing ? "off" : "polite"}>
+          <p className={styles.name}>{current.name}</p>
+          <p>{current.short}</p>
+          <div className={styles.foot}>
+            <Link to={`/projects#${current.id}`}>
+              How I built it <ArrowUpRight size={18} aria-hidden="true" />
+            </Link>
+            <button type="button" className={styles.toggle} onClick={() => setPlaying(!playing)}>
+              {playing ? <Pause size={16} aria-hidden="true" /> : <Play size={16} aria-hidden="true" />}
+              {playing ? "Pause" : "Play"}
+            </button>
+          </div>
         </div>
       </div>
     </div>

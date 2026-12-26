@@ -1,5 +1,5 @@
 .page {
-  max-width: 76rem;
+  max-width: 88rem;
   margin: 0 auto;
   padding: var(--spacing-16) clamp(1.25rem, 5vw, 3rem) var(--spacing-20);
   display: grid;

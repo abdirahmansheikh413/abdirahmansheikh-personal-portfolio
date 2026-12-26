@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { ArrowUpRight } from "lucide-react";
 import { PageHeader } from "../components/SiteFrame";
-import { Row } from "../components/Row";
+import { SignalWord } from "../components/SignalWord";
 import { siteData } from "../helpers/siteData";
 import styles from "./projects.module.css";
 
@@ -22,7 +22,7 @@ const ProjectsPage = () => {
         name="description"
         content="Six projects by Abdirahman Sheikh: a fleet platform, an outreach platform, a booking system and three AI tools, with links to the live ones."
       />
-      <PageHeader title="Things I’ve built">
+      <PageHeader word="Built" title="Things I’ve built">
         <p>Filter by focus area to see how I apply automation, AI and analytics to meaningful problems.</p>
       </PageHeader>
 
@@ -36,21 +36,32 @@ const ProjectsPage = () => {
         </div>
 
         {shown.map((p) => (
-          <Row key={p.id} id={p.id} title={p.name} meta={[p.title, p.role]}>
-            {p.note && <p className={styles.note}>{p.note}</p>}
-            <p>{p.story}</p>
-            {p.image && (
-              <a className={styles.shot} href={p.image.src} target="_blank" rel="noopener" aria-label="Open the n8n workflow screenshot full size">
-                <img src={p.image.src} alt={p.image.alt} width={p.image.width} height={p.image.height} loading="lazy" />
-              </a>
-            )}
-            <p className={styles.tools}>{p.tools.join(", ")}</p>
-            {p.link && (
-              <a className={styles.link} href={p.link.href} target="_blank" rel="noopener">
-                {p.link.label} <ArrowUpRight size={18} aria-hidden="true" />
-              </a>
-            )}
-          </Row>
+          <article key={p.id} id={p.id} className={styles.project}>
+            <h2>{p.name}</h2>
+            <div className={styles.visual}>
+              {p.image ? (
+                <a href={p.link?.href ?? p.image.src} target="_blank" rel="noopener">
+                  <img src={p.image.src} alt={p.image.alt} width={p.image.width} height={p.image.height} loading="lazy" />
+                </a>
+              ) : (
+                <div className={styles.drawn}>
+                  <SignalWord word={p.word ?? p.name} clarity={1} inset={0.05} />
+                </div>
+              )}
+            </div>
+            <div className={styles.text}>
+              <p className={styles.what}>{p.title}</p>
+              <p className={styles.tools}>{p.role}</p>
+              {p.note && <p className={styles.note}>{p.note}</p>}
+              <p>{p.story}</p>
+              <p className={styles.tools}>{p.tools.join(", ")}</p>
+              {p.link && (
+                <a className={styles.link} href={p.link.href} target="_blank" rel="noopener">
+                  {p.link.label} <ArrowUpRight size={18} aria-hidden="true" />
+                </a>
+              )}
+            </div>
+          </article>
         ))}
 
         <p>

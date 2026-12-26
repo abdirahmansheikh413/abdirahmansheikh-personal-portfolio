@@ -1,5 +1,5 @@
 .page {
-  max-width: 76rem;
+  max-width: 88rem;
   margin: 0 auto;
   padding: var(--spacing-12) clamp(1.25rem, 5vw, 3rem) var(--spacing-20);
 }
@@ -34,7 +34,7 @@
 
 .filters button:focus-visible,
 .link:focus-visible,
-.shot:focus-visible {
+.visual a:focus-visible {
   outline: 2px solid var(--primary);
   outline-offset: 3px;
 }
@@ -49,12 +49,64 @@
   color: var(--muted-foreground);
 }
 
-.shot img {
+.project {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: var(--spacing-6) clamp(2rem, 5vw, 5rem);
+  align-items: start;
+  padding-block: var(--spacing-6) clamp(4rem, 8vw, 7rem);
+  scroll-margin-top: var(--spacing-6);
+}
+
+.project h2 {
+  grid-column: 1 / -1;
+  font-size: clamp(2.5rem, 8vw, 7rem);
+  line-height: 0.92;
+  letter-spacing: -0.04em;
+  font-weight: 700;
+  margin: 0;
+  color: var(--primary);
+}
+
+.visual a,
+.drawn {
+  display: block;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1px solid var(--border);
+}
+
+.visual a:hover {
+  border-color: var(--primary);
+}
+
+.visual img {
   display: block;
   width: 100%;
   height: auto;
-  border-radius: var(--radius-md);
-  margin-bottom: var(--spacing-4);
+}
+
+.drawn {
+  aspect-ratio: 1262 / 560;
+  background: var(--primary);
+}
+
+.text p {
+  margin: 0 0 var(--spacing-4);
+}
+
+.text .what {
+  font-size: 1.5rem;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  font-weight: 600;
+  margin-bottom: var(--spacing-1);
+}
+
+@media (max-width: 56rem) {
+  .project {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 .link {
