@@ -1,0 +1,41 @@
+.page {
+  max-width: 76rem;
+  margin: 0 auto;
+  padding: 0 clamp(1.25rem, 5vw, 3rem) var(--spacing-20);
+}
+
+.page section {
+  padding-top: var(--spacing-16);
+}
+
+.page h2 {
+  font-size: clamp(2.25rem, 4.5vw, 3.25rem);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  font-weight: 700;
+  margin: 0 0 var(--spacing-8);
+}
+
+.page blockquote {
+  font-size: clamp(1.5rem, 3vw, 2.125rem);
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  font-weight: 500;
+  max-width: 28em;
+  margin: var(--spacing-4) 0 0;
+}
+
+.page dl {
+  margin: 0;
+  display: grid;
+  gap: var(--spacing-4);
+}
+
+.page dt {
+  font-weight: 600;
+}
+
+.page dd {
+  margin: 0;
+  color: var(--muted-foreground);
+}

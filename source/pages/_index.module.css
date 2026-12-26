@@ -1,27 +1,22 @@
-.hero,
-.section,
-.quote,
-.now > div {
-  max-width: 76rem;
-  margin: 0 auto;
-  padding: var(--spacing-20) clamp(1.25rem, 5vw, 3rem);
+.hero {
+  background: var(--primary);
+  color: var(--on-blue);
 }
 
-.hero {
-  padding-top: clamp(1.5rem, 4vw, 3.5rem);
+.wrap,
+.section,
+.glance {
+  max-width: 76rem;
+  margin: 0 auto;
+  padding-inline: clamp(1.25rem, 5vw, 3rem);
+}
+
+.wrap {
+  padding-block: clamp(1.5rem, 3vw, 3rem) var(--spacing-20);
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
   gap: clamp(2.5rem, 5vw, 5rem);
   align-items: center;
-}
-
-.intro img {
-  display: block;
-  width: 6rem;
-  height: 6rem;
-  object-fit: cover;
-  border-radius: var(--radius-lg);
-  margin-bottom: var(--spacing-6);
 }
 
 .hero h1 {
@@ -34,138 +29,123 @@
 }
 
 .intro > p {
-  font-size: 1.1875rem;
+  font-size: 1.125rem;
   line-height: 1.5;
-  max-width: 34rem;
-  margin: 0 0 var(--spacing-8);
+  max-width: 35rem;
+  margin: 0 0 var(--spacing-4);
 }
 
 .actions {
   display: flex;
   flex-wrap: wrap;
   gap: var(--spacing-3);
+  margin-top: var(--spacing-8);
 }
 
-.section h2,
-.now h2 {
+.actions a {
+  font-size: 1.0625rem;
+  min-height: 3rem;
+}
+
+.hero .actions a {
+  color: var(--primary);
+}
+
+.hero .actions .ghost {
+  color: var(--on-blue);
+  border-color: var(--on-blue-quiet);
+}
+
+.hero .actions .ghost:hover {
+  background: var(--info-hover);
+}
+
+.hero .actions a:focus-visible {
+  outline: 2px solid var(--on-blue);
+  outline-offset: 3px;
+}
+
+.glance {
+  padding-top: var(--spacing-16);
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: var(--spacing-8) clamp(2rem, 5vw, 5rem);
+  align-items: center;
+}
+
+.glance img {
+  display: block;
+  width: 100%;
+  max-width: 24rem;
+  height: auto;
+  border-radius: var(--radius-lg);
+}
+
+.glance dl {
+  margin: 0;
+  display: grid;
+  gap: var(--spacing-6);
+}
+
+.glance dt {
+  color: var(--primary);
+  font-weight: 600;
+}
+
+.glance dd {
+  margin: 0;
+  font-size: clamp(1.1875rem, 2vw, 1.375rem);
+  line-height: 1.35;
+  max-width: 34rem;
+}
+
+.section {
+  padding-block: var(--spacing-20) var(--spacing-8);
+}
+
+.section h2 {
   font-size: clamp(2.25rem, 4.5vw, 3.25rem);
   line-height: 1.05;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.02em;
   font-weight: 700;
   margin: 0 0 var(--spacing-8);
 }
 
-.section,
-.project {
-  scroll-margin-top: var(--spacing-4);
-}
-
-.project {
-  display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-  gap: var(--spacing-4) clamp(2rem, 5vw, 5rem);
-  border-top: 1px solid var(--border);
-  padding: var(--spacing-8) 0 var(--spacing-12);
-}
-
-.project h3 {
-  font-size: clamp(1.625rem, 3vw, 2.125rem);
-  line-height: 1.1;
-  letter-spacing: -0.02em;
-  font-weight: 600;
-  margin: 0 0 var(--spacing-2);
-}
-
-.project h4 {
-  font-size: 1.375rem;
-  line-height: 1.2;
-  font-weight: 600;
-  margin: 0;
-}
-
-.project p {
-  margin: 0 0 var(--spacing-4);
-  max-width: 40rem;
-}
-
-.project header p {
-  margin: 0;
-  color: var(--muted-foreground);
-}
-
-.project ul {
-  margin: 0;
-  padding-left: 1.1rem;
-  max-width: 40rem;
-}
-
-.project li {
-  margin-bottom: var(--spacing-2);
-}
-
-.project .status {
-  font-weight: 600;
-  margin-bottom: var(--spacing-2);
-}
-
-.project .tools {
-  color: var(--muted-foreground);
-}
-
-.project img {
-  display: block;
-  width: 100%;
-  height: auto;
-  border-radius: var(--radius-md);
-  margin: 0 0 var(--spacing-4);
-}
-
-.subhead {
-  font-size: clamp(1.625rem, 3vw, 2.125rem);
-  letter-spacing: -0.02em;
-  font-weight: 600;
-  margin: var(--spacing-8) 0 var(--spacing-6);
-}
-
-.small {
-  padding: var(--spacing-6) 0;
-}
-
-.link,
-.quote a,
-.contact a {
+.link {
+  display: inline-block;
+  padding: var(--spacing-1) 0;
   color: var(--primary);
   font-weight: 500;
   text-underline-offset: 4px;
 }
 
-.link {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--spacing-1);
-  min-height: 2rem;
-}
-
-.link:hover,
-.quote a:hover,
-.contact a:hover {
+.link:hover {
   text-decoration-thickness: 2px;
 }
 
-.link:focus-visible,
-.quote a:focus-visible,
-.contact a:focus-visible,
-.project a:focus-visible {
+.link:focus-visible {
   outline: 2px solid var(--primary);
   outline-offset: 3px;
 }
 
 .now {
   background: var(--surface);
+  margin-top: var(--spacing-16);
 }
 
-.now > div {
+.now .section {
   padding-block: var(--spacing-16);
+}
+
+.now h2 {
+  margin-bottom: var(--spacing-4);
+}
+
+.lead {
+  font-size: 1.25rem;
+  line-height: 1.5;
+  max-width: 42rem;
+  margin: 0 0 var(--spacing-12);
 }
 
 .now dl {
@@ -175,63 +155,50 @@
   gap: var(--spacing-8);
 }
 
-.now dt,
-.toolkit dt {
+.now dt {
   font-weight: 600;
+  font-size: 1.25rem;
 }
 
-.now dd,
-.toolkit dd {
+.now dd {
   margin: var(--spacing-1) 0 0;
 }
 
-.toolkit {
-  margin: 0;
-  display: grid;
-  gap: var(--spacing-4);
+.tools {
+  margin: var(--spacing-12) 0 0;
 }
 
 .quote {
-  padding-block: var(--spacing-8) var(--spacing-16);
+  padding-bottom: var(--spacing-20);
 }
 
-.quote p {
+.quote blockquote {
   font-size: clamp(1.75rem, 3.6vw, 2.75rem);
   line-height: 1.18;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.015em;
   font-weight: 500;
-  max-width: 24em;
-  margin: 0 0 var(--spacing-6);
+  max-width: 25em;
+  margin: 0 0 var(--spacing-4);
   text-wrap: pretty;
 }
 
-.contact {
-  display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-  gap: var(--spacing-12) clamp(2rem, 5vw, 5rem);
-}
-
-.contact > div > p {
-  max-width: 30rem;
-}
-
-.contact ul {
-  list-style: none;
-  margin: var(--spacing-6) 0 0;
-  padding: 0;
-}
-
-.contact li a {
-  display: inline-block;
-  padding: var(--spacing-2) 0;
-  overflow-wrap: anywhere;
+.quote p {
+  margin: 0;
+  color: var(--muted-foreground);
 }
 
 @media (max-width: 56rem) {
-  .hero,
-  .project,
-  .contact {
+  .wrap,
+  .glance {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .wrap {
+    padding-bottom: var(--spacing-12);
+  }
+
+  .glance img {
+    max-width: 14rem;
   }
 
   .now dl {
@@ -239,12 +206,7 @@
     gap: var(--spacing-6);
   }
 
-  .hero,
   .section {
-    padding-bottom: var(--spacing-12);
-  }
-
-  .section {
-    padding-top: var(--spacing-12);
+    padding-top: var(--spacing-16);
   }
 }

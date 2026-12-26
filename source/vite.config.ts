@@ -12,12 +12,14 @@ const files: Plugin = {
     id.endsWith("siteData.tsx") ? code.replaceAll("/_cdn/static/", `${base}files/`) : undefined,
 };
 
-/** GitHub Pages has no rewrites, so /story and unknown paths get their own copy. */
+/** GitHub Pages has no rewrites, so each page and the 404 get their own copy. */
 const pages: Plugin = {
   name: "github-pages",
   closeBundle() {
-    mkdirSync("dist/story", { recursive: true });
-    copyFileSync("dist/index.html", "dist/story/index.html");
+    for (const page of ["story", "work", "projects", "contact"]) {
+      mkdirSync(`dist/${page}`, { recursive: true });
+      copyFileSync("dist/index.html", `dist/${page}/index.html`);
+    }
     copyFileSync("dist/index.html", "dist/404.html");
   },
 };
