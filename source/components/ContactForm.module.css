@@ -1,0 +1,37 @@
+.form {
+  display: grid;
+  justify-items: start;
+}
+
+.form label {
+  font-weight: 500;
+  margin-bottom: var(--spacing-1);
+}
+
+.form .field,
+.form .area {
+  background: var(--card);
+  border-color: var(--muted-foreground);
+  margin-bottom: var(--spacing-4);
+}
+
+.form .field {
+  height: 3rem;
+}
+
+.form .area {
+  padding: var(--spacing-3);
+}
+
+.trap {
+  display: none;
+}
+
+.status {
+  min-height: 1.6rem;
+  margin: var(--spacing-3) 0 0;
+}
+
+.status a {
+  color: var(--primary);
+}

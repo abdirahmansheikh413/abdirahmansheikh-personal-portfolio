@@ -1,0 +1,84 @@
+.story {
+  max-width: 48rem;
+  margin: 0 auto;
+  padding: clamp(1.5rem, 5vw, 4rem) clamp(1.25rem, 5vw, 3rem) var(--spacing-20);
+}
+
+.story h1 {
+  font-size: clamp(2.75rem, 8vw, 5rem);
+  line-height: 1;
+  letter-spacing: -0.025em;
+  font-weight: 700;
+  margin: 0 0 var(--spacing-4);
+}
+
+.lead {
+  font-size: 1.375rem;
+  line-height: 1.4;
+  margin: 0;
+}
+
+.story section {
+  padding-top: var(--spacing-16);
+}
+
+.story svg {
+  display: block;
+  width: 100%;
+  height: 7.5rem;
+  margin-bottom: var(--spacing-6);
+}
+
+.story path {
+  fill: none;
+  stroke: var(--foreground);
+  stroke-width: 3;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.live path {
+  stroke: var(--primary);
+  stroke-width: 5;
+}
+
+.story h2 {
+  font-size: clamp(1.75rem, 4vw, 2.5rem);
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  font-weight: 600;
+  margin: 0 0 var(--spacing-3);
+}
+
+.story section > p {
+  font-size: 1.1875rem;
+  margin: 0 0 var(--spacing-4);
+}
+
+.story figure {
+  margin: var(--spacing-6) 0 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--spacing-3);
+}
+
+.story .single {
+  grid-template-columns: minmax(0, 22rem);
+}
+
+.story img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-lg);
+}
+
+.story figcaption {
+  grid-column: 1 / -1;
+  color: var(--muted-foreground);
+}
+
+.story section > a {
+  margin-top: var(--spacing-3);
+}

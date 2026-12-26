@@ -1,0 +1,85 @@
+.frame {
+  min-height: 100vh;
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-family-base);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}
+
+.skip {
+  position: absolute;
+  left: -999px;
+  background: var(--card);
+  color: var(--foreground);
+  padding: var(--spacing-3) var(--spacing-4);
+  z-index: var(--z-overlay);
+}
+
+.skip:focus {
+  left: var(--spacing-4);
+  top: var(--spacing-4);
+}
+
+.header,
+.footer {
+  max-width: 76rem;
+  margin: 0 auto;
+  padding: var(--spacing-6) clamp(1.25rem, 5vw, 3rem);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-2) var(--spacing-8);
+}
+
+.home {
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--foreground);
+  text-decoration: none;
+}
+
+.header nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 clamp(0.875rem, 4vw, 2rem);
+}
+
+.header nav a {
+  color: var(--foreground);
+  text-decoration: none;
+  padding: var(--spacing-2) 0;
+}
+
+.header a:hover,
+.footer a:hover {
+  text-decoration: underline;
+  text-underline-offset: 5px;
+  text-decoration-thickness: 2px;
+}
+
+.header a:focus-visible,
+.footer a:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 4px;
+}
+
+.footer {
+  border-top: 1px solid var(--border);
+  color: var(--muted-foreground);
+  padding-bottom: var(--spacing-12);
+}
+
+.footer p {
+  margin: 0;
+  display: flex;
+  gap: var(--spacing-6);
+}
+
+.footer a {
+  color: var(--foreground);
+  text-decoration: none;
+  padding: var(--spacing-2) 0;
+}
