@@ -17,11 +17,11 @@ const pages: Plugin = {
   name: "github-pages",
   closeBundle() {
     for (const page of ["story", "work", "projects", "contact"]) {
-      mkdirSync(`docs/${page}`, { recursive: true });
-      copyFileSync("docs/index.html", `docs/${page}/index.html`);
+      mkdirSync(`dist/${page}`, { recursive: true });
+      copyFileSync("dist/index.html", `dist/${page}/index.html`);
     }
-    copyFileSync("docs/index.html", "docs/404.html");
+    copyFileSync("dist/index.html", "dist/404.html");
   },
 };
 
-export default defineConfig({ base, plugins: [files, react(), pages], build: { outDir: "docs" } });
+export default defineConfig({ base, plugins: [files, react(), pages], build: { outDir: "dist" } });
