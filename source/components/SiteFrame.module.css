@@ -11,6 +11,8 @@
 
 .frame main {
   flex: 1;
+  /* Full-width bands must not add sideways scroll. */
+  overflow-x: clip;
 }
 
 .skip {

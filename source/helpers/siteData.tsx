@@ -9,7 +9,11 @@ export type Project = {
   /** Anything a visitor should know before believing the description. */
   note?: string;
   short: string;
+  /** One line that makes someone want the rest. */
+  hook: string;
   story: string;
+  /** What it does, one point per line. */
+  points: string[];
   tools: string[];
   /** Drawn in signal lines where there is no screenshot to show. */
   word?: string;
@@ -27,8 +31,15 @@ const projects: Project[] = [
     role: "Full-stack",
     note: "In progress. Phase 1 is deployed with demo data and still being built.",
     short: "Vehicles, drivers, repairs and invoices in one place, with a phone portal for drivers.",
+    hook: "A truck’s paperwork shouldn’t live in the glovebox.",
     story:
-      "A platform for commercial trucking that covers vehicles, drivers, repairs, maintenance, invoices and expenses, with a phone portal where drivers log mileage and report issues. Row-level security keeps each company’s data separate, and duplicate invoices are caught on upload.",
+      "Fleet owners juggle repairs, invoices and mileage for every truck. NovMack USA keeps it all with the vehicle, and drivers report problems from their phone.",
+    points: [
+      "Covers vehicles, drivers, repairs, maintenance, invoices and expenses",
+      "Drivers log mileage and report issues in a phone portal",
+      "Row-level security keeps each company’s data separate",
+      "Catches duplicate invoices on upload",
+    ],
     tools: ["Next.js", "TypeScript", "Supabase", "PostgreSQL", "Playwright"],
     image: {
       src: "/_cdn/static/shot-novmack.jpg",
@@ -46,8 +57,14 @@ const projects: Project[] = [
     kind: "ai",
     role: "Lead developer, full-stack",
     short: "An internal outreach platform that replaced a vendor charging for every sender.",
+    hook: "The vendor charged for every sender. So we built our own.",
     story:
-      "Led development of an internal outreach platform at North Star Signals that replaced HeyReach and eliminated its per-sender pricing. Built the authentication, relational schema, API routes, admin dashboard and lead-import workflows, shipped end to end through iterative QA with a dedicated tester. Now runs ten sender accounts in production.",
+      "I led development of an internal outreach platform at North Star Signals. It replaced HeyReach, ended the per-sender pricing, and now runs ten sender accounts in production.",
+    points: [
+      "Built the authentication, relational schema and API routes",
+      "Built the admin dashboard and lead-import workflows",
+      "Shipped end to end through iterative QA with a dedicated tester",
+    ],
     tools: ["Next.js 14", "TypeScript", "Supabase", "Clerk Auth", "Tailwind"],
     word: "Outreach",
     link: { href: "https://northstarsignals.io/work/linkedin-engine", label: "Read the case study" },
@@ -59,10 +76,19 @@ const projects: Project[] = [
     title: "Booking and deposit system",
     kind: "web",
     role: "Lead developer, full-stack",
-    note: "Built and deployed. Not taking customer bookings yet.",
+    note: "Built and deployed. Online booking opens soon.",
     short: "Instant quotes, a date calendar and online deposits for an event decor business.",
+    hook: "From “how much?” to a price range in about a minute.",
     story:
-      "Website and booking system designed and deployed for a family event decor business. An instant quote calculator returns a price range with a line-item breakdown; an availability calendar blocks dates that are already booked; deposits are collected through Stripe Checkout; and a phone-friendly admin dashboard lets the owners change booking status, block dates and export to CSV. Quotes are recomputed server-side, so a price submitted by the browser is never trusted. Mobile Lighthouse: 90–98 performance and 100 accessibility across every public page, with reduced-motion support throughout.",
+      "My family started an event decor business. I designed and deployed the website and booking system behind it.",
+    points: [
+      "Instant quotes with a line-item breakdown",
+      "A calendar that blocks dates already booked",
+      "Deposits collected through Stripe Checkout",
+      "A phone-friendly dashboard where the owners change booking status, block dates and export to CSV",
+      "Quotes are recomputed on the server, so a price sent by the browser is never trusted",
+      "Mobile Lighthouse: 90–98 performance and 100 accessibility on every public page, with reduced-motion support",
+    ],
     tools: ["Next.js 14", "TypeScript", "Supabase", "Stripe", "Tailwind", "Vercel"],
     image: {
       src: "/_cdn/static/shot-luxe.jpg",
@@ -80,8 +106,14 @@ const projects: Project[] = [
     kind: "ai",
     role: "Developer, AI",
     short: "Turns a sponsor’s season data into a recap, a renewal brief and a slide deck.",
+    hook: "The AI writes the words. It never does the math.",
     story:
-      "Turns a sponsor’s season data into a recap, a renewal brief and a slide deck, then ranks which renewals need attention first. Python computes every number before the model sees it, and the AI response is checked against a fixed schema, so the model writes the prose but never does the math. All sample data is synthetic.",
+      "Give it a sponsor’s season data and it returns a recap, a renewal brief and a slide deck, then ranks which renewals need attention first.",
+    points: [
+      "Python computes every number before the model sees it",
+      "Every AI response is checked against a fixed schema",
+      "All sample data is synthetic",
+    ],
     tools: ["Python", "Anthropic API", "Pydantic", "pandas"],
     image: {
       src: "/_cdn/static/shot-recap.jpg",
@@ -99,8 +131,14 @@ const projects: Project[] = [
     kind: "ai",
     role: "Developer, automation",
     short: "Remembers the conversation and searches the web before it answers.",
+    hook: "A chat assistant that remembers what you told it.",
     story:
-      "A Telegram assistant built in n8n: an AI agent on an OpenAI model that remembers the conversation and searches the web through SerpAPI before replying.",
+      "I built this one in n8n. Message it on Telegram and it looks things up before it answers.",
+    points: [
+      "An AI agent on an OpenAI model",
+      "Remembers the conversation",
+      "Searches the web through SerpAPI before replying",
+    ],
     tools: ["n8n", "Telegram", "APIs"],
     image: {
       src: "/_cdn/static/telegram-workflow.png",
@@ -117,8 +155,13 @@ const projects: Project[] = [
     kind: "ai",
     role: "Developer, AI",
     short: "Type in your ingredients and get recipes that fit your diet.",
+    hook: "Dinner, from whatever’s in the kitchen.",
     story:
-      "A Python tool that turns the ingredients you have on hand into recipe suggestions using the OpenAI API, with dietary filters for different needs.",
+      "Tell it the ingredients you have on hand and it suggests recipes.",
+    points: [
+      "A Python tool on the OpenAI API",
+      "Dietary filters for different needs",
+    ],
     tools: ["Python", "OpenAI API", "HTML/CSS"],
     word: "Recipes",
   },
@@ -144,7 +187,7 @@ export const siteData = {
   reasons: [
     {
       claim: "I ship things people use.",
-      proof: "The LinkedIn Engine replaced a paid vendor at North Star Signals and runs ten sender accounts in production.",
+      proof: "The LinkedIn Engine replaced a paid vendor at North Star Signals. It runs ten sender accounts in production today.",
       to: "/projects#linkedin-engine",
       label: "See the LinkedIn Engine",
     },
@@ -158,7 +201,7 @@ export const siteData = {
       claim: "I ask who a system leaves out.",
       proof: "I proctor exams for students who learn differently, and I learn differently too. It shapes how I build.",
       to: "/story",
-      label: "Read my story",
+      label: "Read my story, it takes a minute",
     },
   ],
   approach: ["Problem", "Process", "System", "Data", "API", "Automation", "Agent", "Outcome"],

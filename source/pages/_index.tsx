@@ -3,7 +3,6 @@ import { Link } from "react-router-dom";
 import { ApproachLine } from "../components/ApproachLine";
 import { Button } from "../components/Button";
 import { PatchPanel } from "../components/PatchPanel";
-import { Row } from "../components/Row";
 import { SignalHero } from "../components/SignalHero";
 import { siteData } from "../helpers/siteData";
 import styles from "./_index.module.css";
@@ -26,8 +25,8 @@ const IndexPage = () => (
             concentrating in Digital Innovation &amp; Business Transformation.
           </p>
           <p>
-            Most work inside a company is manual because its systems don’t talk to each other, and because software
-            rarely bends to the person using it. I build the pipelines, integrations and AI tools that close both gaps.
+            Most work inside a company is manual. Its systems don’t talk to each other, and its software rarely bends to
+            the person using it. I build the pipelines, integrations and AI tools that close both gaps.
           </p>
           <div className={styles.actions}>
             <Button asChild size="lg" variant="outline">
@@ -60,15 +59,18 @@ const IndexPage = () => (
       </dl>
     </section>
 
-    <section className={styles.section}>
-      <h2>What I’d bring to your team</h2>
+    <section aria-labelledby="bring">
+      <div className={styles.section}>
+        <h2 id="bring">What I’d bring to your team</h2>
+      </div>
       {siteData.reasons.map((reason) => (
-        <Row key={reason.claim} title={reason.claim}>
-          <p>{reason.proof}</p>
-          <Link className={styles.link} to={reason.to}>
-            {reason.label}
-          </Link>
-        </Row>
+        <article key={reason.claim} className={styles.claim}>
+          <h3>{reason.claim}</h3>
+          <div>
+            <p>{reason.proof}</p>
+            <Link to={reason.to}>{reason.label}</Link>
+          </div>
+        </article>
       ))}
     </section>
 

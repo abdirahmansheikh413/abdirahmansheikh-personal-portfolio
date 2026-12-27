@@ -42,7 +42,6 @@
 .page .note {
   color: var(--accent);
   font-weight: 600;
-  margin-bottom: var(--spacing-2);
 }
 
 .page .tools {
@@ -95,12 +94,29 @@
   margin: 0 0 var(--spacing-4);
 }
 
-.text .what {
-  font-size: 1.5rem;
-  line-height: 1.2;
-  letter-spacing: -0.01em;
-  font-weight: 600;
-  margin-bottom: var(--spacing-1);
+.text .hook {
+  font-size: clamp(1.75rem, 2.8vw, 2.5rem);
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+  font-weight: 700;
+  text-wrap: balance;
+}
+
+.text ul {
+  margin: 0 0 var(--spacing-4);
+  padding-left: 1.1rem;
+}
+
+.text li {
+  margin-bottom: var(--spacing-2);
+}
+
+.text li::marker {
+  color: var(--accent);
+}
+
+.red {
+  background: var(--accent);
 }
 
 @media (max-width: 56rem) {
