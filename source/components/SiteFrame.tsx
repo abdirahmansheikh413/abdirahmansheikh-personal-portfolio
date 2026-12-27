@@ -2,9 +2,9 @@ import type { ReactNode } from "react";
 import { Menu, Search } from "lucide-react";
 import { Link, NavLink } from "react-router-dom";
 import { siteData } from "../helpers/siteData";
-import { useTuneIn } from "../helpers/useTuneIn";
-import { SignalWord } from "./SignalWord";
+import { BigWord } from "./BigWord";
 import { SiteSearch, openSearch } from "./SiteSearch";
+import { Traces } from "./Traces";
 import styles from "./SiteFrame.module.css";
 
 const pages = [
@@ -59,21 +59,23 @@ export const SiteFrame = ({ children }: { children?: ReactNode }) => (
   </div>
 );
 
-const TunedWord = ({ word }: { word: string }) => {
-  const [clarity] = useTuneIn(1700);
-  return <SignalWord word={word} clarity={clarity} line="#2c55c4" />;
+type PageHeaderProps = {
+  /** The page name, set as large as the screen allows. */
+  word: string;
+  title: string;
+  color: "blue" | "red" | "white";
+  children?: ReactNode;
 };
 
-/** The blue band that opens every page except Home. Its word tunes in as you arrive. */
-export const PageHeader = ({ title, word, children }: { title: string; word?: string; children?: ReactNode }) => (
-  <div className={styles.band}>
-    {word && (
-      <div className={styles.word}>
-        <TunedWord word={word} />
-      </div>
-    )}
-    <div className={`${styles.inner} ${styles.lede} ${word ? "" : styles.tall}`}>
-      <h1>{title}</h1>
+/** The full-color band that opens every page except Home. */
+export const PageHeader = ({ word, title, color, children }: PageHeaderProps) => (
+  <div className={`${styles.band} ${styles[color]}`}>
+    <h1>
+      <Traces />
+      <BigWord lines={[word]} max="19rem" />
+    </h1>
+    <div className={styles.lede}>
+      <p className={styles.title}>{title}</p>
       <div>{children}</div>
     </div>
   </div>

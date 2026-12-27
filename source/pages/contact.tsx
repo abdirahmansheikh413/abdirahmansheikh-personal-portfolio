@@ -10,7 +10,7 @@ const ContactPage = () => (
       name="description"
       content="Get in touch with Abdirahman Sheikh about full-time roles and internships in solutions engineering and automation."
     />
-    <PageHeader word="Hello" title="Let’s build something">
+    <PageHeader word="Contact" color="red" title="Let’s build something">
       <p>
         I’m looking for full-time roles and internships in solutions engineering and automation, where I can connect the
         systems a business already runs on. Based in Atlanta and open to relocation. Graduating August 2027.

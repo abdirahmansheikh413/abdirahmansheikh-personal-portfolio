@@ -10,7 +10,7 @@ const WorkPage = () => (
       name="description"
       content="Abdirahman Sheikh’s experience at North Star Signals and Georgia State, the tools he works with and where he used them, and his education."
     />
-    <PageHeader word="Work" title="Experience, skills and education">
+    <PageHeader word="Work" color="white" title="Experience, skills and education">
       <p>
         CIS student (Digital Innovation) at Georgia State University. I build practical technical solutions: automation
         pipelines, REST API integrations, AI-powered tools and analytics dashboards, with hands-on experience across

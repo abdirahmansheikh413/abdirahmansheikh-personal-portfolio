@@ -1,6 +1,32 @@
+/* The portrait sits beside the second line of the name, so it is pulled up by one line. */
 .hero {
-  padding-top: var(--spacing-6);
-  background: radial-gradient(70rem 40rem at 78% 8%, var(--brand), transparent 70%);
+  position: relative;
+  overflow: hidden;
+  background: var(--brand);
+  color: var(--on-blue);
+  padding: clamp(1.75rem, 3.5vw, 3rem) clamp(1.25rem, 5vw, 3rem) var(--spacing-8);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 27vw);
+  gap: 0 clamp(2rem, 5vw, 5rem);
+}
+
+.name {
+  position: relative;
+  grid-column: 1 / -1;
+  margin: 0;
+}
+
+.portrait {
+  position: relative;
+  grid-column: 2;
+  grid-row: 2;
+  display: block;
+  width: 100%;
+  height: calc(100% + 13vw);
+  margin-top: -13vw;
+  object-fit: cover;
+  object-position: 50% 20%;
+  border-radius: 1.5rem;
 }
 
 .section,
@@ -11,41 +37,35 @@
 }
 
 .intro {
-  padding: clamp(2.5rem, 6vw, 5rem) clamp(1.25rem, 5vw, 3rem) clamp(3rem, 6vw, 5rem);
-  display: grid;
-  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-  gap: var(--spacing-6) clamp(2rem, 5vw, 5rem);
-  align-items: end;
+  grid-column: 1;
+  grid-row: 2;
+  padding-top: clamp(1.5rem, 3.5vw, 3rem);
 }
 
-
 .intro p {
-  font-size: 1.125rem;
+  font-size: 1.1875rem;
   line-height: 1.5;
-  max-width: 35rem;
-  margin: 0 0 var(--spacing-4);
+  max-width: 36rem;
+  margin: 0;
 }
 
 .hero .lead {
   font-family: var(--font-family-display);
-  font-size: clamp(2.75rem, 6.4vw, 6rem);
+  font-size: clamp(2.25rem, 4.6vw, 4.25rem);
   line-height: 0.98;
   letter-spacing: -0.03em;
-  font-weight: 600;
-  max-width: none;
-  margin: 0;
-  text-wrap: balance;
-}
-
-.intro .silver {
-  font-size: clamp(1.375rem, 2.2vw, 1.875rem);
-  line-height: 1.25;
-  max-width: 24em;
-  margin: var(--spacing-4) 0 0;
+  font-weight: 700;
+  margin: 0 0 var(--spacing-4);
 }
 
 .find {
-  padding: 0 clamp(1.25rem, 5vw, 3rem) var(--spacing-8);
+  grid-column: 1 / -1;
+  padding-top: var(--spacing-12);
+}
+
+.hero .find p,
+.hero .find p button {
+  color: var(--on-blue);
 }
 
 .lost {
@@ -99,26 +119,18 @@
 }
 
 .glance {
-  padding-top: var(--spacing-16);
-  display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-  gap: var(--spacing-8) clamp(2rem, 5vw, 5rem);
-  align-items: center;
-}
-
-.glance img {
-  display: block;
-  width: 100%;
-  max-width: 30rem;
-  height: auto;
-  border-radius: var(--radius-lg);
-  border: 1px solid var(--border);
+  padding-top: var(--spacing-20);
 }
 
 .glance dl {
   margin: 0;
   display: grid;
-  gap: var(--spacing-6);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--spacing-8) clamp(2rem, 5vw, 5rem);
+}
+
+.glance dl > :first-child {
+  grid-column: 1 / -1;
 }
 
 .glance dt {
@@ -134,6 +146,15 @@
   max-width: 25em;
 }
 
+.glance dl > :first-child dd {
+  font-family: var(--font-family-display);
+  font-size: clamp(1.875rem, 4.6vw, 4rem);
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+  font-weight: 700;
+  text-wrap: balance;
+}
+
 .section {
   padding-block: var(--spacing-20) var(--spacing-8);
 }
@@ -144,7 +165,7 @@
   line-height: 0.98;
   letter-spacing: -0.03em;
   text-wrap: balance;
-  font-weight: 600;
+  font-weight: 700;
   margin: 0 0 var(--spacing-8);
 }
 
@@ -178,7 +199,7 @@
   font-size: clamp(3rem, 10.5vw, 10rem);
   line-height: 0.88;
   letter-spacing: -0.04em;
-  font-weight: 600;
+  font-weight: 700;
   margin: 0;
   max-width: 9em;
   text-wrap: balance;
@@ -253,14 +274,21 @@
     grid-column: 1 / -1;
   }
 
-  .intro,
+  .hero,
   .claim,
-  .glance {
+  .glance dl {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .glance img {
-    max-width: 20rem;
+  .portrait {
+    grid-column: 1;
+    height: auto;
+    aspect-ratio: 1;
+    margin-top: var(--spacing-6);
+  }
+
+  .intro {
+    grid-row: 3;
   }
 
   .section {

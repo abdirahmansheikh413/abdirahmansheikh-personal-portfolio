@@ -1,15 +1,14 @@
 import { Download } from "lucide-react";
 import { Link } from "react-router-dom";
 import { ApproachLine } from "../components/ApproachLine";
+import { BigWord } from "../components/BigWord";
 import { Button } from "../components/Button";
 import { Chapter } from "../components/Chapter";
 import { PatchPanel } from "../components/PatchPanel";
-import { SignalHero } from "../components/SignalHero";
 import { SkillSearch } from "../components/SkillSearch";
+import { Traces } from "../components/Traces";
 import { siteData } from "../helpers/siteData";
 import styles from "./_index.module.css";
-
-const red = [255, 79, 109];
 
 const IndexPage = () => (
   <>
@@ -20,32 +19,29 @@ const IndexPage = () => (
     />
 
     <section className={styles.hero}>
-      <SignalHero />
+      <h1 className={styles.name}>
+        <Traces />
+        <BigWord lines={["Abdirahman", "Sheikh"]} />
+      </h1>
+      <img className={styles.portrait} src={siteData.headshot} alt="Abdirahman Sheikh" width={900} height={900} />
       <div className={styles.intro}>
-        <div>
-          <h2 className={styles.lead}>I get systems talking.</h2>
-          <p className={styles.silver}>
-            Information gets lost between the tools a team uses. I build the connections that carry it through.
-          </p>
-        </div>
-        <div>
-          <p>
-            I’m a Computer Information Systems senior at Georgia State. I do systems integration and automation: the
-            pipelines, integrations and AI tools that get information where it needs to go.
-          </p>
-          <div className={styles.actions}>
-            <Button asChild size="lg" variant="outline">
-              <Link to="/projects">See the work</Link>
-            </Button>
-            <Button asChild size="lg" variant="ghost" className={styles.ghost}>
-              <Link to="/about">About me</Link>
-            </Button>
-            <Button asChild size="lg" variant="ghost" className={styles.ghost}>
-              <a href={siteData.resume} download="Abdirahman_Sheikh_Resume.pdf">
-                <Download aria-hidden="true" /> Résumé
-              </a>
-            </Button>
-          </div>
+        <h2 className={styles.lead}>I get systems talking.</h2>
+        <p>
+          I’m a Computer Information Systems senior at Georgia State. I do systems integration and automation: the
+          pipelines, integrations and AI tools that get information where it needs to go.
+        </p>
+        <div className={styles.actions}>
+          <Button asChild size="lg" variant="outline">
+            <Link to="/projects">See the work</Link>
+          </Button>
+          <Button asChild size="lg" variant="ghost" className={styles.ghost}>
+            <a href={siteData.resume} download="Abdirahman_Sheikh_Resume.pdf">
+              <Download aria-hidden="true" /> Résumé
+            </a>
+          </Button>
+          <Button asChild size="lg" variant="ghost" className={styles.ghost}>
+            <Link to="/about">About me</Link>
+          </Button>
         </div>
       </div>
       <SkillSearch className={styles.find} />
@@ -53,9 +49,7 @@ const IndexPage = () => (
 
     <Chapter
       word="Problem"
-      clarity={0.92}
-      color={red}
-      line="#7a2a48"
+      ink="var(--live)"
       statement="Most work inside a company is manual, because its systems don’t talk to each other."
     >
       <ul className={styles.lost}>
@@ -69,7 +63,7 @@ const IndexPage = () => (
       <ApproachLine />
     </Chapter>
 
-    <Chapter word="Result" statement="Then I connect it. Pick a job and see what I built for it.">
+    <Chapter word="Result" ink="var(--primary)" statement="Then I connect it. Pick a job and see what I built for it.">
       <PatchPanel />
     </Chapter>
 
@@ -89,7 +83,6 @@ const IndexPage = () => (
     </section>
 
     <section className={styles.glance} aria-label="At a glance">
-      <img src={siteData.headshot} alt="Portrait of Abdirahman Sheikh" width={900} height={900} />
       <dl>
         {siteData.glance.map(([term, text]) => (
           <div key={term}>

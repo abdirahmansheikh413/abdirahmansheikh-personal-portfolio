@@ -145,39 +145,39 @@
 }
 
 .band {
-  border-bottom: 1px solid var(--border);
+  position: relative;
+  overflow: hidden;
+  padding: clamp(2rem, 5vw, 4rem) clamp(1.25rem, 5vw, 3rem) clamp(2rem, 4vw, 3.5rem);
+  color: var(--on-blue);
 }
 
-.word {
-  box-sizing: border-box;
-  padding-top: var(--spacing-6);
-  height: clamp(11rem, 36vh, 21rem);
-  padding-inline: clamp(1.25rem, 5vw, 3rem);
+.blue {
+  background: var(--brand);
+}
+
+.red {
+  --glow: var(--background);
+  background: var(--accent);
+}
+
+.white {
+  --glow: var(--accent);
+  background: var(--on-blue);
+  color: var(--brand);
+}
+
+.band h1 {
+  position: relative;
+  margin: 0;
 }
 
 .lede {
-  padding-block: clamp(2rem, 4vw, 3.5rem);
-  max-width: none;
+  position: relative;
+  margin-top: clamp(1.5rem, 4vw, 3.5rem);
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: var(--spacing-4) clamp(2rem, 5vw, 5rem);
   align-items: end;
-}
-
-.lede h1 {
-  font-family: var(--font-family-display);
-  font-size: clamp(2.5rem, 6vw, 5.5rem);
-  line-height: 0.98;
-  letter-spacing: -0.035em;
-  font-weight: 600;
-  margin: 0;
-  text-wrap: balance;
-}
-
-.tall h1 {
-  font-family: var(--font-family-display);
-  font-size: clamp(3.25rem, 11vw, 10rem);
-  line-height: 0.88;
 }
 
 .lede p {
@@ -185,6 +185,19 @@
   line-height: 1.5;
   max-width: 40rem;
   margin: 0;
+}
+
+.white .lede p {
+  color: var(--background);
+}
+
+.lede .title {
+  font-family: var(--font-family-display);
+  font-size: clamp(1.875rem, 3.6vw, 3.25rem);
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+  font-weight: 700;
+  text-wrap: balance;
 }
 
 @media (max-width: 56rem) {

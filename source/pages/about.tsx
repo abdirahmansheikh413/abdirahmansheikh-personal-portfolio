@@ -1,31 +1,29 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
+import { BigWord } from "../components/BigWord";
 import { Button } from "../components/Button";
-import { SignalWord } from "../components/SignalWord";
 import { PageHeader } from "../components/SiteFrame";
 import { siteData } from "../helpers/siteData";
 import styles from "./about.module.css";
 
-const red = [255, 79, 109];
-const blue = [143, 176, 255];
-
-/** Stays beside the sections and clears as you read, from red to blue. */
-const ClearingWord = ({ clarity }: { clarity: number }) => (
-  <div className={styles.word}>
-    <SignalWord word="Signal" clarity={clarity} from={red} to={blue} />
-  </div>
-);
+const years = ["2025", "2026", "2026", "2027"];
+const inks = ["var(--live)", "var(--primary)", "var(--primary)", "var(--on-blue)"];
 
 const AboutPage = () => {
   const chapters = useRef<HTMLDivElement>(null);
-  const [clarity, setClarity] = useState(0);
+  const [now, setNow] = useState(0);
 
+  // The big year belongs to the section being read.
   useEffect(() => {
     const read = () => {
+      const sections = [...(chapters.current?.children ?? [])];
+      const passed = sections.filter((s) => s.getBoundingClientRect().top < window.innerHeight * 0.5).length;
+      setNow(Math.max(0, passed - 1));
       const box = chapters.current?.getBoundingClientRect();
-      if (!box) return;
-      const start = window.innerHeight * 0.55;
-      setClarity(Math.min(1, Math.max(0, (start - box.top) / (box.height * 0.62))));
+      if (box) {
+        const read = (window.innerHeight * 0.5 - box.top) / (box.height * 0.82);
+        chapters.current?.style.setProperty("--read", String(Math.min(1, Math.max(0, read))));
+      }
     };
     read();
     window.addEventListener("scroll", read, { passive: true });
@@ -43,14 +41,16 @@ const AboutPage = () => {
         name="description"
         content="From IT support to systems integration: how Abdirahman Sheikh got here, and where he is going after Georgia State."
       />
-      <PageHeader title="How I got here">
+      <PageHeader word="About" color="red" title="How I got here">
         <p>I started in IT support. Now I connect business systems, automate the work between them, and finish my degree.</p>
       </PageHeader>
 
       <div className={styles.layout}>
-        <ClearingWord clarity={clarity} />
+        <div className={styles.year} style={{ color: inks[now] }} aria-hidden="true">
+          <BigWord key={years[now]} lines={[years[now]]} />
+        </div>
         <div ref={chapters} className={styles.story}>
-          <section>
+          <section className={now >= 0 ? styles.lit : undefined}>
             <p className={styles.when}>Summer 2025</p>
             <h2>IT support</h2>
             <p>
@@ -60,7 +60,7 @@ const AboutPage = () => {
             </p>
           </section>
 
-          <section>
+          <section className={now >= 1 ? styles.lit : undefined}>
             <p className={styles.when}>February 2026</p>
             <h2>Systems integration</h2>
             <p>
@@ -70,7 +70,7 @@ const AboutPage = () => {
             <p>I also led development of the outreach platform that replaced a paid vendor there.</p>
           </section>
 
-          <section>
+          <section className={now >= 2 ? styles.lit : undefined}>
             <p className={styles.when}>March 2026</p>
             <h2>Confidential records</h2>
             <p>
@@ -79,7 +79,7 @@ const AboutPage = () => {
             </p>
           </section>
 
-          <section>
+          <section className={now >= 3 ? styles.lit : undefined}>
             <p className={styles.when}>August 2027</p>
             <h2>What’s next</h2>
             <p>

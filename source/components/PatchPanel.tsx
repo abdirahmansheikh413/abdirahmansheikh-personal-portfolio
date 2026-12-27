@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight, Pause, Play } from "lucide-react";
 import { Link } from "react-router-dom";
 import { siteData } from "../helpers/siteData";
-import { SignalWord } from "./SignalWord";
+import { BigWord } from "./BigWord";
 import styles from "./PatchPanel.module.css";
 
 const projects = siteData.projects;
@@ -99,7 +99,9 @@ export const PatchPanel = ({ className }: { className?: string }) => {
           {current.image ? (
             <img src={current.image.src} alt="" width={current.image.width} height={current.image.height} />
           ) : (
-            <SignalWord word={current.word ?? current.name} clarity={1} inset={0.05} />
+            <div className={styles.drawn}>
+              <BigWord lines={[current.word ?? current.name]} />
+            </div>
           )}
         </div>
         <div className={styles.readout} aria-live={playing ? "off" : "polite"}>

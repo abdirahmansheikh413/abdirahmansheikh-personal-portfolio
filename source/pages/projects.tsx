@@ -1,7 +1,7 @@
 import { ArrowUpRight } from "lucide-react";
+import { BigWord } from "../components/BigWord";
 import { PageHeader } from "../components/SiteFrame";
 import { Row } from "../components/Row";
-import { SignalWord } from "../components/SignalWord";
 import { siteData } from "../helpers/siteData";
 import styles from "./projects.module.css";
 
@@ -13,8 +13,8 @@ const ProjectsPage = () => {
         name="description"
         content="Four systems by Abdirahman Sheikh that move information where it needs to go: a fleet platform, an outreach platform, a booking system and an AI recap generator."
       />
-      <PageHeader word="Projects" title="What I’ve built">
-        <p>Four jobs that were slow or manual, and the system I built for each one.</p>
+      <PageHeader word="Projects" color="blue" title="Four systems that replace manual work">
+        <p>What each one does, how I built it, and where to see it.</p>
       </PageHeader>
 
       <div className={styles.page}>
@@ -34,7 +34,7 @@ const ProjectsPage = () => {
                 </a>
               ) : (
                 <div className={`${styles.drawn}`}>
-                  <SignalWord word={p.word ?? p.name} clarity={1} inset={0.05} />
+                  <BigWord lines={[p.word ?? p.name]} />
                 </div>
               )}
             </div>

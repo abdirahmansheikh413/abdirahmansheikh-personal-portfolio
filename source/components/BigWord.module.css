@@ -1,0 +1,53 @@
+.box {
+  position: relative;
+  display: block;
+  container-type: inline-size;
+}
+
+/* The padding gives letters like j and p room, and the margin takes it back. */
+.word {
+  display: block;
+  width: fit-content;
+  font-family: var(--font-family-display);
+  font-size: var(--size);
+  font-weight: 800;
+  line-height: 0.84;
+  letter-spacing: 0;
+  white-space: nowrap;
+  padding: 0.06em 0.05em 0.2em 0;
+  margin: -0.06em 0 -0.16em -0.03em;
+  -webkit-text-fill-color: transparent;
+  background:
+    radial-gradient(circle 1.1em at var(--x, -9em) var(--y, -9em), var(--glow, var(--live)), transparent) no-repeat,
+    linear-gradient(100deg, transparent 38%, var(--glow, var(--live)) 50%, transparent 62%) no-repeat 160% 0 / 250% 100%,
+    linear-gradient(currentColor, currentColor);
+  background-clip: text;
+  -webkit-background-clip: text;
+  animation: run 1.5s 0.15s cubic-bezier(0.4, 0, 0.3, 1) backwards;
+}
+
+.word > span {
+  display: block;
+}
+
+@keyframes run {
+  from {
+    background-position: 0 0, 160% 0, 0 0;
+  }
+  to {
+    background-position: 0 0, -60% 0, 0 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .word {
+    animation: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .word {
+    -webkit-text-fill-color: currentColor;
+    background: none;
+  }
+}

@@ -1,0 +1,43 @@
+/* Sits behind the big word only, out to the edges of the band, so it never crosses small text. */
+.board {
+  position: absolute;
+  inset: -4rem -3rem 0;
+  width: calc(100% + 6rem);
+  height: calc(100% + 4rem);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  pointer-events: none;
+}
+
+.board path {
+  vector-effect: non-scaling-stroke;
+}
+
+.board g {
+  opacity: 0.26;
+}
+
+.board .pulse {
+  stroke: var(--glow, var(--live));
+  stroke-width: 5;
+  stroke-linecap: round;
+  stroke-dasharray: 110 1200;
+  stroke-dashoffset: 111;
+  animation: travel 2.6s cubic-bezier(0.4, 0, 0.6, 1) 3 both;
+}
+
+@keyframes travel {
+  from {
+    stroke-dashoffset: 111;
+  }
+  to {
+    stroke-dashoffset: -1001;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .board .pulse {
+    display: none;
+  }
+}
