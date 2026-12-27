@@ -127,6 +127,33 @@ const projects: Project[] = [
     link: { href: "https://abdirahmansheikh413.github.io/partner-recap-generator/", label: "Visit the live site" },
   },
   {
+    id: "federal-case-cloud",
+    lost: "Sensitive files sit in the cloud, and nobody has tested who can reach them.",
+    name: "Federal Case Cloud",
+    job: "Protecting case files",
+    title: "AWS security lab",
+    role: "Cloud security",
+    note: "In progress. A personal learning lab with fake data, not affiliated with any agency.",
+    short: "In progress: a learning lab on AWS with encrypted, private storage for fake case files.",
+    hook: "I’m the admin, and my own rule still locked me out.",
+    story:
+      "I’m building a small AWS system the way a federal office might need it, starting with storage for sensitive case files. Then I test whether each protection works.",
+    points: [
+      "Terraform builds the storage, encryption and access rules",
+      "Files are encrypted in storage, and public access is blocked",
+      "Unencrypted connections are refused, even for an administrator",
+      "Uses a temporary login with MFA instead of a saved access key",
+      "Mapped to NIST 800-53 controls as a learning exercise",
+    ],
+    tools: ["AWS", "Terraform", "S3", "IAM"],
+    image: {
+      src: "/_cdn/static/shot-federal-lab.png",
+      alt: "Terminal output from the lab: Terraform adds five resources, the file reports AES256 encryption, an unencrypted connection is denied, and an encrypted one lists the file",
+      width: 1262,
+      height: 560,
+    },
+  },
+  {
     id: "telegram",
     earlier: true,
     lost: "The answer is out there, but you have to stop and look it up.",

@@ -11,9 +11,9 @@ const ProjectsPage = () => {
       <title>Projects: Abdirahman Sheikh</title>
       <meta
         name="description"
-        content="Four systems by Abdirahman Sheikh that move information where it needs to go: a fleet platform, an outreach platform, a booking system and an AI recap generator."
+        content="Projects by Abdirahman Sheikh: a fleet platform, an outreach platform, a booking system, an AI recap generator and an AWS security lab."
       />
-      <PageHeader word="Projects" color="blue" title="Four systems that replace manual work">
+      <PageHeader word="Projects" color="blue" title="Four systems that replace manual work, and one security lab">
         <p>What each one does, how I built it, and where to see it.</p>
       </PageHeader>
 
