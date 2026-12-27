@@ -51,7 +51,8 @@ const WorkPage = () => (
           </Row>
         ))}
         <p>
-          <strong>Also used:</strong> MySQL, Power BI, Tableau, PowerApps, WordPress, Wix, HTML/CSS, Microsoft 365.
+          <strong>Also used:</strong> SQL, MySQL, JavaScript, Git, Power BI, Tableau, PowerApps, WordPress, Wix,
+          HTML/CSS, Microsoft 365.
         </p>
       </section>
 

@@ -1,50 +1,39 @@
-import { useState } from "react";
 import { ArrowUpRight } from "lucide-react";
 import { PageHeader } from "../components/SiteFrame";
+import { Row } from "../components/Row";
 import { SignalWord } from "../components/SignalWord";
 import { siteData } from "../helpers/siteData";
 import styles from "./projects.module.css";
 
-const filters = [
-  ["all", "All"],
-  ["ai", "AI & automation"],
-  ["web", "Full-stack"],
-] as const;
-
 const ProjectsPage = () => {
-  const [filter, setFilter] = useState<(typeof filters)[number][0]>("all");
-  const shown = siteData.projects.filter((p) => filter === "all" || p.kind === filter);
-
   return (
     <>
       <title>Projects: Abdirahman Sheikh</title>
       <meta
         name="description"
-        content="Six projects by Abdirahman Sheikh: a fleet platform, an outreach platform, a booking system and three AI tools, with links to the live ones."
+        content="Four systems by Abdirahman Sheikh that move information where it needs to go: a fleet platform, an outreach platform, a booking system and an AI recap generator."
       />
-      <PageHeader word="Built" title="Things I’ve built">
-        <p>Six projects, and the everyday problem each one takes on. Filter by focus area, or just scroll.</p>
+      <PageHeader word="Built" title="What got through">
+        <p>Four signals that were getting lost, and what I built to carry each one.</p>
       </PageHeader>
 
       <div className={styles.page}>
-        <div className={styles.filters} role="group" aria-label="Filter projects">
-          {filters.map(([value, label]) => (
-            <button key={value} type="button" aria-pressed={filter === value} onClick={() => setFilter(value)}>
-              {label}
-            </button>
-          ))}
-        </div>
-
-        {shown.map((p) => (
+        {siteData.projects.map((p) => (
           <article key={p.id} id={p.id} className={styles.project}>
             <h2>{p.name}</h2>
             <div className={styles.visual}>
               {p.image ? (
                 <a href={p.link?.href ?? p.image.src} target="_blank" rel="noopener">
-                  <img src={p.image.src} alt={p.image.alt} width={p.image.width} height={p.image.height} loading="lazy" />
+                  <img
+                    src={p.image.src}
+                    alt={p.image.alt}
+                    width={p.image.width}
+                    height={p.image.height}
+                    loading="lazy"
+                  />
                 </a>
               ) : (
-                <div className={`${styles.drawn} ${p.id === "recipe" ? styles.red : ""}`}>
+                <div className={`${styles.drawn}`}>
                   <SignalWord word={p.word ?? p.name} clarity={1} inset={0.05} />
                 </div>
               )}
@@ -70,10 +59,30 @@ const ProjectsPage = () => {
           </article>
         ))}
 
-        <p>
-          <strong>Earlier work:</strong> Power BI and Tableau dashboards, a WordPress site for a local business, and an
-          IT setup project covering cloud backups, VPN and staff training.
-        </p>
+        <section>
+          <h2 className={styles.earlier}>Earlier work</h2>
+          {siteData.earlier.map((p) => (
+            <Row key={p.id} id={p.id} title={p.name} meta={[p.title, p.tools.join(", ")]}>
+              <p>
+                {p.hook} {p.story}
+              </p>
+              <ul>
+                {p.points.map((point) => (
+                  <li key={point}>{point}</li>
+                ))}
+              </ul>
+              {p.image && (
+                <a className={styles.link} href={p.image.src} target="_blank" rel="noopener">
+                  See the workflow <ArrowUpRight size={18} aria-hidden="true" />
+                </a>
+              )}
+            </Row>
+          ))}
+          <p>
+            Also: Power BI and Tableau dashboards, a WordPress site for a local business, and an IT setup project
+            covering cloud backups, VPN and staff training.
+          </p>
+        </section>
       </div>
     </>
   );

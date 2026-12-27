@@ -4,7 +4,10 @@ export type Project = {
   /** The everyday job it takes over, shown on the patch panel. */
   job: string;
   title: string;
-  kind: "ai" | "web";
+  /** Smaller, older work, listed under the main projects. */
+  earlier?: boolean;
+  /** The signal that was getting lost before this existed. */
+  lost: string;
   role: string;
   /** Anything a visitor should know before believing the description. */
   note?: string;
@@ -24,10 +27,10 @@ export type Project = {
 const projects: Project[] = [
   {
     id: "novmack",
+    lost: "A repair receipt sits in the glovebox. The office finds out later.",
     name: "NovMack USA",
     job: "Truck repairs and invoices",
     title: "Fleet management platform",
-    kind: "web",
     role: "Full-stack",
     note: "In progress. Phase 1 is deployed with demo data and still being built.",
     short: "Vehicles, drivers, repairs and invoices in one place, with a phone portal for drivers.",
@@ -51,10 +54,10 @@ const projects: Project[] = [
   },
   {
     id: "linkedin-engine",
+    lost: "Sales outreach runs through a vendor that charges for every sender.",
     name: "LinkedIn Engine",
     job: "Sales outreach",
     title: "Replacing a per-seat SaaS vendor",
-    kind: "ai",
     role: "Lead developer, full-stack",
     short: "An internal outreach platform that replaced a vendor charging for every sender.",
     hook: "The vendor charged for every sender. So we built our own.",
@@ -71,10 +74,10 @@ const projects: Project[] = [
   },
   {
     id: "luxe-decor",
+    lost: "A customer asks what it costs, then waits for a reply.",
     name: "Luxe Decor",
     job: "Event quotes and deposits",
     title: "Booking and deposit system",
-    kind: "web",
     role: "Lead developer, full-stack",
     note: "Built and deployed. The business hasn’t launched yet.",
     short: "Instant quotes, a date calendar and online deposits for my family’s event decor startup.",
@@ -100,10 +103,10 @@ const projects: Project[] = [
   },
   {
     id: "partner-recap",
+    lost: "A season of sponsor data piles up, and someone has to write the recap by hand.",
     name: "AI Partner Recap Generator",
     job: "Sponsor reports",
     title: "Season data in, slide deck out",
-    kind: "ai",
     role: "Developer, AI",
     short: "Turns a sponsor’s season data into a recap, a renewal brief and a slide deck.",
     hook: "The AI writes the words. It never does the math.",
@@ -125,10 +128,11 @@ const projects: Project[] = [
   },
   {
     id: "telegram",
+    earlier: true,
+    lost: "The answer is out there, but you have to stop and look it up.",
     name: "Telegram assistant",
     job: "Questions on the go",
     title: "n8n Telegram bot workflow",
-    kind: "ai",
     role: "Developer, automation",
     short: "Remembers the conversation and searches the web before it answers.",
     hook: "A chat assistant that remembers what you told it.",
@@ -149,10 +153,11 @@ const projects: Project[] = [
   },
   {
     id: "recipe",
+    earlier: true,
+    lost: "The ingredients are there. The idea isn’t.",
     name: "AI Recipe Tool",
     job: "What to cook tonight",
     title: "Meal suggestions via the OpenAI API",
-    kind: "ai",
     role: "Developer, AI",
     short: "Type in your ingredients and get recipes that fit your diet.",
     hook: "Dinner, from whatever’s in the kitchen.",
@@ -176,12 +181,14 @@ export const siteData = {
   headshot: "/_cdn/static/headshot.jpg",
   storyPhotos: ["/_cdn/static/story-2015-a.jpg", "/_cdn/static/story-2015-b.jpg"],
   today: "/_cdn/static/today.jpg",
-  projects,
+  projects: projects.filter((p) => !p.earlier),
+  earlier: projects.filter((p) => p.earlier),
   /** What a recruiter looks for in the first ten seconds. */
   glance: [
-    ["Looking for", "Full-time roles and internships in cloud automation, solutions engineering, AI development or technical analysis"],
+    ["Looking for", "Full-time roles and internships in solutions engineering and automation"],
     ["Graduating", "August 2027, B.B.A. in Computer Information Systems, Georgia State University"],
     ["Working now", "Junior GTM Engineer at North Star Signals, promoted from intern"],
+    ["Learning now", "Cloud automation, agentic AI and tool calling. The Salesforce Administrator certification is next"],
     ["Based in", "Atlanta, and open to relocation"],
   ],
   reasons: [
@@ -205,12 +212,6 @@ export const siteData = {
     },
   ],
   approach: ["Problem", "Process", "System", "Data", "API", "Automation", "Agent", "Outcome"],
-  focus: [
-    ["Building", "A fleet management platform for commercial trucking: vehicles, drivers, repairs, maintenance and invoices. Phase 1 is deployed and still in progress."],
-    ["Learning", "Cloud automation, agentic AI and tool calling. Next up: the Salesforce Administrator certification."],
-    ["Looking for", "Work in cloud automation, AI and systems integration inside a real organization, graduating August 2027."],
-  ],
-  tools: ["Python", "SQL", "REST APIs", "n8n automation", "Salesforce", "HubSpot", "Power BI", "Tableau", "OpenAI API", "JavaScript", "MySQL", "Git"],
   toolkit: [
     {
       name: "AI and automation",

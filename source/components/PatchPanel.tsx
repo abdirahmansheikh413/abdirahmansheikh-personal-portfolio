@@ -7,8 +7,8 @@ import styles from "./PatchPanel.module.css";
 
 const projects = siteData.projects;
 /** Right-hand order, so the cables cross the way they do on a real panel. */
-const rightOrder = [2, 0, 4, 1, 5, 3];
-const ROW = 68;
+const rightOrder = [2, 0, 3, 1];
+const ROW = 92;
 const TURN = 3600;
 
 const cable = (index: number, width: number) => {

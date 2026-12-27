@@ -43,7 +43,7 @@ const StoryPage = () => {
         name="description"
         content="The hardest chapter became the foundation. How Abdirahman Sheikh went from noise to signal."
       />
-      <PageHeader title="Eleven years clear">
+      <PageHeader title="From noise to signal">
         <p>The hardest chapter became the foundation. My story is a signal. Follow it down. It starts as noise.</p>
       </PageHeader>
 

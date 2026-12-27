@@ -21,7 +21,7 @@ const pages: Entry[] = [
     to: "/work",
     words: "jobs skills degree georgia state",
   },
-  { kind: "Page", title: "Projects", detail: "Six things I’ve built", to: "/projects", words: "portfolio" },
+  { kind: "Page", title: "Projects", detail: "What I’ve built", to: "/projects", words: "portfolio" },
   { kind: "Page", title: "Contact", detail: "Email, LinkedIn and a message form", to: "/contact", words: "hire reach" },
 ];
 
@@ -55,12 +55,12 @@ const entries: Entry[] = [
       words: group.name,
     })),
   ),
-  ...siteData.projects.map((p) => ({
+  ...[...siteData.projects, ...siteData.earlier].map((p) => ({
     kind: "Project",
     title: p.name,
     detail: p.hook,
     to: `/projects#${p.id}`,
-    words: [p.title, p.role, p.story, ...p.points, ...p.tools, p.job].join(" "),
+    words: [p.title, p.role, p.lost, p.story, ...p.points, ...p.tools, p.job].join(" "),
   })),
   ...tools,
   ...siteData.jobs.map((job) => ({

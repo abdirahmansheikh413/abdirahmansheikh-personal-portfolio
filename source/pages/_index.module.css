@@ -18,21 +18,41 @@
   align-items: end;
 }
 
-.hero h1 {
-  font-family: var(--font-family-display);
-  font-size: clamp(2.75rem, 6.4vw, 6.25rem);
-  line-height: 0.96;
-  letter-spacing: -0.035em;
-  font-weight: 600;
-  margin: 0;
-  text-wrap: balance;
-}
 
 .intro p {
   font-size: 1.125rem;
   line-height: 1.5;
   max-width: 35rem;
   margin: 0 0 var(--spacing-4);
+}
+
+.hero .lead {
+  font-family: var(--font-family-display);
+  font-size: clamp(2rem, 4.6vw, 4rem);
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+  font-weight: 600;
+  max-width: none;
+  margin: 0;
+  text-wrap: balance;
+}
+
+.find {
+  padding: 0 clamp(1.25rem, 5vw, 3rem) var(--spacing-8);
+}
+
+.lost {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.lost li {
+  border-top: 1px solid var(--border);
+  padding: var(--spacing-6) 0;
+  font-size: clamp(1.25rem, 2.3vw, 1.875rem);
+  line-height: 1.25;
+  color: var(--muted-foreground);
 }
 
 .actions {
@@ -190,56 +210,11 @@
   }
 }
 
-.now {
-  background: var(--surface);
-  margin-top: var(--spacing-16);
-}
-
-.now .section {
-  padding-block: var(--spacing-16);
-}
-
-.now h2 {
-  font-family: var(--font-family-display);
-  margin-bottom: var(--spacing-4);
-}
-
-.lead {
-  font-size: 1.25rem;
-  line-height: 1.5;
-  max-width: 42rem;
-  margin: 0 0 var(--spacing-12);
-}
-
-.now dl {
-  margin: 0;
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--spacing-8);
-}
-
-.now dt {
-  font-weight: 600;
-  font-size: 1.25rem;
-}
-
-.now dd {
-  margin: var(--spacing-1) 0 0;
-}
-
-.tools {
-  margin: var(--spacing-12) 0 0;
-}
-
 .quote {
   background: var(--brand);
   color: var(--on-blue);
-  margin-top: var(--spacing-8);
+  margin-top: var(--spacing-20);
   padding: clamp(4rem, 9vw, 8rem) clamp(1.25rem, 5vw, 3rem) clamp(3rem, 6vw, 5rem);
-}
-
-.now + .quote {
-  margin-top: 0;
 }
 
 .quote blockquote {
@@ -279,11 +254,6 @@
 
   .glance img {
     max-width: 20rem;
-  }
-
-  .now dl {
-    grid-template-columns: minmax(0, 1fr);
-    gap: var(--spacing-6);
   }
 
   .section {

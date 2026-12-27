@@ -1,0 +1,29 @@
+.chapter {
+  max-width: 88rem;
+  margin: 0 auto;
+  padding: clamp(4rem, 9vw, 8rem) clamp(1.25rem, 5vw, 3rem) 0;
+}
+
+.word {
+  height: clamp(9rem, 26vw, 20rem);
+}
+
+.chapter h2 {
+  font-family: var(--font-family-display);
+  font-size: clamp(2rem, 4.6vw, 4rem);
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+  font-weight: 600;
+  max-width: 18em;
+  margin: var(--spacing-8) 0 var(--spacing-12);
+  text-wrap: balance;
+}
+
+/* The chapter name is drawn above; this keeps it for screen readers. */
+.chapter h2 span {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}

@@ -2,35 +2,41 @@ import { Download } from "lucide-react";
 import { Link } from "react-router-dom";
 import { ApproachLine } from "../components/ApproachLine";
 import { Button } from "../components/Button";
+import { Chapter } from "../components/Chapter";
 import { PatchPanel } from "../components/PatchPanel";
 import { SignalHero } from "../components/SignalHero";
+import { SkillSearch } from "../components/SkillSearch";
 import { siteData } from "../helpers/siteData";
 import styles from "./_index.module.css";
 
+const red = [255, 79, 109];
+
 const IndexPage = () => (
   <>
-    <title>Abdirahman Sheikh: automation, AI and connected systems</title>
+    <title>Abdirahman Sheikh: systems integration and automation</title>
     <meta
       name="description"
-      content="Abdirahman Sheikh connects the systems a business already runs on. AI, automation and systems integration from a Computer Information Systems senior at Georgia State."
+      content="I grew up with signals that misfired. Now I fix the ones that get lost between business systems. Abdirahman Sheikh, systems integration and automation, Atlanta."
     />
 
     <section className={styles.hero}>
       <SignalHero />
       <div className={styles.intro}>
-        <h1>I connect the systems a business already runs on.</h1>
+        <p className={styles.lead}>
+          I grew up with signals that misfired. Now I fix the ones that get lost between business systems.
+        </p>
         <div>
           <p>
-            <strong>AI, automation and systems integration.</strong> Computer Information Systems at Georgia State,
-            concentrating in Digital Innovation &amp; Business Transformation.
-          </p>
-          <p>
-            Most work inside a company is manual. Its systems don’t talk to each other, and its software rarely bends to
-            the person using it. I build the pipelines, integrations and AI tools that close both gaps.
+            I’m <strong>Abdirahman Sheikh</strong>, a Computer Information Systems senior at Georgia State. I do systems
+            integration and automation: the pipelines, integrations and AI tools that get information where it needs to
+            go.
           </p>
           <div className={styles.actions}>
             <Button asChild size="lg" variant="outline">
               <Link to="/projects">See the work</Link>
+            </Button>
+            <Button asChild size="lg" variant="ghost" className={styles.ghost}>
+              <Link to="/story">Read the story</Link>
             </Button>
             <Button asChild size="lg" variant="ghost" className={styles.ghost}>
               <a href={siteData.resume} download="Abdirahman_Sheikh_Resume.pdf">
@@ -40,24 +46,30 @@ const IndexPage = () => (
           </div>
         </div>
       </div>
+      <SkillSearch className={styles.find} />
     </section>
 
-    <section className={`${styles.section} ${styles.panel}`}>
-      <h2>Pick a job. See what I built for it.</h2>
-      <PatchPanel />
-    </section>
-
-    <section className={styles.glance} aria-label="At a glance">
-      <img src={siteData.headshot} alt="Portrait of Abdirahman Sheikh" width={900} height={900} />
-      <dl>
-        {siteData.glance.map(([term, text]) => (
-          <div key={term}>
-            <dt>{term}</dt>
-            <dd>{text}</dd>
-          </div>
+    <Chapter
+      word="Noise"
+      clarity={0.84}
+      color={red}
+      line="#7a2a48"
+      statement="Most work inside a company is manual, because its systems don’t talk to each other."
+    >
+      <ul className={styles.lost}>
+        {siteData.projects.map((p) => (
+          <li key={p.id}>{p.lost}</li>
         ))}
-      </dl>
-    </section>
+      </ul>
+    </Chapter>
+
+    <Chapter word="Quiet" statement="Before I build, I trace the signal from the business problem to the outcome.">
+      <ApproachLine />
+    </Chapter>
+
+    <Chapter word="Signal" statement="Then I connect it. Pick a job and see what got through.">
+      <PatchPanel />
+    </Chapter>
 
     <section aria-labelledby="bring">
       <div className={styles.section}>
@@ -74,30 +86,16 @@ const IndexPage = () => (
       ))}
     </section>
 
-    <section className={styles.section}>
-      <h2>How I approach a problem</h2>
-      <ApproachLine />
-    </section>
-
-    <section className={styles.now}>
-      <div className={styles.section}>
-        <h2>Still building</h2>
-        <p className={styles.lead}>
-          I’m a senior, not a finished product. I’d rather show what’s in progress than pretend the work is done, so
-          here’s the honest state of things.
-        </p>
-        <dl>
-          {siteData.focus.map(([term, text]) => (
-            <div key={term}>
-              <dt>{term}</dt>
-              <dd>{text}</dd>
-            </div>
-          ))}
-        </dl>
-        <p className={styles.tools}>
-          <strong>Tools I use:</strong> {siteData.tools.join(", ")}.
-        </p>
-      </div>
+    <section className={styles.glance} aria-label="At a glance">
+      <img src={siteData.headshot} alt="Portrait of Abdirahman Sheikh" width={900} height={900} />
+      <dl>
+        {siteData.glance.map(([term, text]) => (
+          <div key={term}>
+            <dt>{term}</dt>
+            <dd>{text}</dd>
+          </div>
+        ))}
+      </dl>
     </section>
 
     <section className={styles.quote}>

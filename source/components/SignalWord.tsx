@@ -8,7 +8,9 @@ type SignalWordProps = {
   /** Line color as [r, g, b] when noisy and when clear. */
   from?: number[];
   to?: number[];
-  /** The word split over lines, for phones. */
+  /** The words split over lines, for wide screens. */
+  wide?: string[];
+  /** The words split over lines, for phones. */
   narrow?: string[];
   /** Space kept clear at each side, as a share of the width. */
   inset?: number;
@@ -26,7 +28,18 @@ const white = [255, 255, 255];
  * so the word can be read once the noise settles. The pointer stirs it up again.
  * Movement is slow and never flashes, and drawing stops when nothing is changing.
  */
-export const SignalWord = ({ word, clarity, from = white, to = white, narrow, inset = 0, line, pulses = false, className }: SignalWordProps) => {
+export const SignalWord = ({
+  word,
+  clarity,
+  from = white,
+  to = white,
+  wide,
+  narrow,
+  inset = 0,
+  line,
+  pulses = false,
+  className,
+}: SignalWordProps) => {
   const canvas = useRef<HTMLCanvasElement>(null);
   const target = useRef(clarity);
   const pulsing = useRef(pulses);
@@ -62,6 +75,8 @@ export const SignalWord = ({ word, clarity, from = white, to = white, narrow, in
     let stir = 0;
     let visible = true;
     let gone = false;
+    /** Noise drifts for a few seconds after a change, then holds still. */
+    let until = 0;
     const pointer = { x: 0, y: 0 };
 
     /** Stretch the word to fill the box, then record how much ink each line crosses. */
@@ -74,7 +89,7 @@ export const SignalWord = ({ word, clarity, from = white, to = white, narrow, in
       el.width = Math.round(width * ratio);
       el.height = Math.round(height * ratio);
       ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
-      gap = Math.max(4.5, Math.min(width < 560 ? 7 : 9, height / 34));
+      gap = Math.max(4.5, Math.min(width < 560 ? (narrow ? 5.5 : 7) : wide ? 7.5 : 9, height / 34));
       STEP = width < 560 ? 2 : 4;
       rows = Math.floor(height / gap);
       columns = Math.ceil(width / STEP) + 1;
@@ -85,7 +100,7 @@ export const SignalWord = ({ word, clarity, from = white, to = white, narrow, in
       const pen = mask.getContext("2d", { willReadFrequently: true });
       if (!pen) return;
       pen.font = `800 200px ${getComputedStyle(el).fontFamily}`;
-      const lines = width < 560 && narrow ? narrow : [word];
+      const lines = (width < 560 ? narrow : wide) ?? [word];
       const slot = mask.height / lines.length;
       lines.forEach((text, i) => {
         const size = pen.measureText(text);
@@ -206,12 +221,21 @@ export const SignalWord = ({ word, clarity, from = white, to = white, narrow, in
         }
       }
       draw();
-      if (!still && visible && (shown !== target.current || shown < 0.995 || stir > 0 || pulsing.current)) start();
+      if (
+        !still &&
+        visible &&
+        (shown !== target.current || (shown < 0.995 && performance.now() < until) || stir > 0 || pulsing.current)
+      )
+        start();
     };
     const start = () => {
       if (!frame) frame = requestAnimationFrame(tick);
     };
-    wake.current = start;
+    wake.current = () => {
+      until = performance.now() + 4000;
+      start();
+    };
+    until = performance.now() + 4000;
 
     const move = (e: PointerEvent) => {
       if (still) return;
@@ -244,7 +268,7 @@ export const SignalWord = ({ word, clarity, from = white, to = white, narrow, in
       watch.disconnect();
       el.removeEventListener("pointermove", move);
     };
-    // Colors, narrow, line and inset are constants at every call site.
+    // Colors, wide, narrow, line and inset are constants at every call site.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [word]);
 

@@ -1,6 +1,6 @@
 # Abdirahman Sheikh: portfolio
 
-I connect the systems a business already runs on.
+I grew up with signals that misfired. Now I fix the ones that get lost between business systems.
 
 **Live site:** https://abdirahmansheikh413.github.io/abdirahmansheikh-personal-portfolio/
 

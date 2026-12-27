@@ -1,16 +1,15 @@
 import type { CSSProperties } from "react";
 import { useState } from "react";
-import { Pause, Play, Search } from "lucide-react";
-import { Link } from "react-router-dom";
+import { Pause, Play } from "lucide-react";
 import { useTuneIn } from "../helpers/useTuneIn";
 import { SignalWord } from "./SignalWord";
-import { openSearch } from "./SiteSearch";
 import styles from "./SignalHero.module.css";
 
-const twoLines = ["Abdi", "rahman"];
-const tries = ["Python", "Stripe", "n8n", "Salesforce"];
+const headline = "Clear since 2015";
+const wide = ["Clear", "since 2015"];
+const narrow = ["Clear", "since", "2015"];
 
-/** His name, arriving as noise and settling into signal, with a dial to do it yourself. */
+/** The headline, arriving as noise and settling into signal, with a dial to do it yourself. */
 export const SignalHero = ({ className }: { className?: string }) => {
   const [clarity, tune] = useTuneIn();
   const [playing, setPlaying] = useState(true);
@@ -18,8 +17,9 @@ export const SignalHero = ({ className }: { className?: string }) => {
 
   return (
     <div className={`${styles.hero} ${className ?? ""}`}>
+      <h1 className={styles.spoken}>{headline}</h1>
       <div className={styles.word}>
-        <SignalWord word="Abdirahman" narrow={twoLines} clarity={clarity} line="#2c55c4" pulses={playing} />
+        <SignalWord word={headline} wide={wide} narrow={narrow} clarity={clarity} line="#2c55c4" pulses={playing} />
       </div>
       <div className={styles.dial}>
         <label>
@@ -30,32 +30,15 @@ export const SignalHero = ({ className }: { className?: string }) => {
             max={100}
             value={value}
             style={{ "--at": `${value}%` } as CSSProperties}
-            aria-label="Tune the name from noise to signal"
+            aria-label="Tune the headline from noise to signal"
             onChange={(e) => tune(Number(e.target.value) / 100)}
           />
           <span>Signal</span>
         </label>
-        <p>
-          <button type="button" className={styles.pause} onClick={() => setPlaying(!playing)}>
-            {playing ? <Pause size={16} aria-hidden="true" /> : <Play size={16} aria-hidden="true" />}
-            {playing ? "Pause" : "Play"}
-          </button>
-          <Link to="/story">There’s a reason I start with noise</Link>
-        </p>
-      </div>
-      <div className={styles.search}>
-        <button type="button" className={styles.box} onClick={() => openSearch()}>
-          <Search size={22} aria-hidden="true" />
-          Type a skill, see where I used it
+        <button type="button" className={styles.pause} onClick={() => setPlaying(!playing)}>
+          {playing ? <Pause size={16} aria-hidden="true" /> : <Play size={16} aria-hidden="true" />}
+          {playing ? "Pause" : "Play"}
         </button>
-        <p>
-          Try
-          {tries.map((t) => (
-            <button key={t} type="button" onClick={() => openSearch(t)}>
-              {t}
-            </button>
-          ))}
-        </p>
       </div>
     </div>
   );

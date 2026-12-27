@@ -4,35 +4,6 @@
   padding: var(--spacing-12) clamp(1.25rem, 5vw, 3rem) var(--spacing-20);
 }
 
-.filters {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--spacing-2);
-  margin-bottom: var(--spacing-12);
-}
-
-.filters button {
-  all: unset;
-  box-sizing: border-box;
-  cursor: pointer;
-  min-height: 2.75rem;
-  padding: var(--spacing-2) var(--spacing-4);
-  border: 1px solid var(--cable-idle);
-  border-radius: var(--radius-md);
-  color: var(--primary);
-  font-weight: 500;
-}
-
-.filters button:hover {
-  background: var(--surface);
-}
-
-.filters button[aria-pressed="true"] {
-  background: var(--primary);
-  color: var(--primary-foreground);
-}
-
-.filters button:focus-visible,
 .link:focus-visible,
 .visual a:focus-visible {
   outline: 2px solid var(--primary);
@@ -40,7 +11,6 @@
 }
 
 .page .note {
-  color: var(--live);
   font-weight: 600;
 }
 
@@ -94,6 +64,15 @@
   margin: 0 0 var(--spacing-4);
 }
 
+.earlier {
+  font-family: var(--font-family-display);
+  font-size: clamp(2.5rem, 6vw, 5rem);
+  line-height: 0.98;
+  letter-spacing: -0.03em;
+  font-weight: 600;
+  margin: 0 0 var(--spacing-8);
+}
+
 .text .hook {
   font-size: clamp(1.75rem, 2.8vw, 2.5rem);
   line-height: 1.05;
@@ -113,10 +92,6 @@
 
 .text li::marker {
   color: var(--live);
-}
-
-.red {
-  background: var(--accent);
 }
 
 @media (max-width: 56rem) {
