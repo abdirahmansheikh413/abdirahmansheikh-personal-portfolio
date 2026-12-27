@@ -16,16 +16,16 @@ const IndexPage = () => (
     <title>Abdirahman Sheikh: systems integration and automation</title>
     <meta
       name="description"
-      content="I grew up with signals that misfired. Now I fix the ones that get lost between business systems. Abdirahman Sheikh, systems integration and automation, Atlanta."
+      content="Abdirahman Sheikh connects the systems a business already runs on: integrations, automation and AI tools. Computer Information Systems senior at Georgia State, Atlanta."
     />
 
     <section className={styles.hero}>
       <SignalHero />
       <div className={styles.intro}>
         <div>
-          <h2 className={styles.lead}>Clear since 2015.</h2>
+          <h2 className={styles.lead}>I get systems talking.</h2>
           <p className={styles.silver}>
-            I grew up with signals that misfired. Now I fix the ones that get lost between business systems.
+            Information gets lost between the tools a team uses. I build the connections that carry it through.
           </p>
         </div>
         <div>
@@ -38,7 +38,7 @@ const IndexPage = () => (
               <Link to="/projects">See the work</Link>
             </Button>
             <Button asChild size="lg" variant="ghost" className={styles.ghost}>
-              <Link to="/story">Read the story</Link>
+              <Link to="/about">About me</Link>
             </Button>
             <Button asChild size="lg" variant="ghost" className={styles.ghost}>
               <a href={siteData.resume} download="Abdirahman_Sheikh_Resume.pdf">
@@ -52,8 +52,8 @@ const IndexPage = () => (
     </section>
 
     <Chapter
-      word="Noise"
-      clarity={0.84}
+      word="Problem"
+      clarity={0.92}
       color={red}
       line="#7a2a48"
       statement="Most work inside a company is manual, because its systems don’t talk to each other."
@@ -65,11 +65,11 @@ const IndexPage = () => (
       </ul>
     </Chapter>
 
-    <Chapter word="Quiet" statement="Before I build, I trace the signal from the business problem to the outcome.">
+    <Chapter word="Process" statement="Before I build, I trace the work from the business problem to the outcome.">
       <ApproachLine />
     </Chapter>
 
-    <Chapter word="Signal" statement="Then I connect it. Pick a job and see what got through.">
+    <Chapter word="Result" statement="Then I connect it. Pick a job and see what I built for it.">
       <PatchPanel />
     </Chapter>
 
@@ -101,17 +101,14 @@ const IndexPage = () => (
     </section>
 
     <section className={styles.quote}>
-      <blockquote>
-        I spent an earlier part of my life learning how to adapt to systems that weren’t built for me. Now I build
-        systems that adapt to people.
-      </blockquote>
-      <p>The thread through everything I build</p>
+      <h2>I build systems that adapt to people.</h2>
+      <p>Tell me about the ones your team works with.</p>
       <div className={styles.actions}>
         <Button asChild size="lg" variant="outline">
           <Link to="/contact">Get in touch</Link>
         </Button>
         <Button asChild size="lg" variant="ghost" className={styles.ghost}>
-          <Link to="/story">Read my story</Link>
+          <Link to="/work">See my experience</Link>
         </Button>
       </div>
     </section>

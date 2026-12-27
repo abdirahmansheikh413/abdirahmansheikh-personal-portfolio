@@ -179,8 +179,6 @@ export const siteData = {
   handshake: "https://gsu.joinhandshake.com/profiles/cktnzv",
   resume: "/_cdn/static/Abdirahman_Sheikh_Resume.pdf",
   headshot: "/_cdn/static/headshot.jpg",
-  storyPhotos: ["/_cdn/static/story-2015-a.jpg", "/_cdn/static/story-2015-b.jpg"],
-  today: "/_cdn/static/today.jpg",
   projects: projects.filter((p) => !p.earlier),
   earlier: projects.filter((p) => p.earlier),
   /** What a recruiter looks for in the first ten seconds. */
@@ -205,10 +203,10 @@ export const siteData = {
       label: "See the Recap Generator",
     },
     {
-      claim: "I ask who a system leaves out.",
-      proof: "I proctor exams for students who learn differently, and I learn differently too. It shapes how I build.",
-      to: "/story",
-      label: "Read my story, it takes a minute",
+      claim: "I protect private information.",
+      proof: "I handle confidential student records under FERPA at Georgia State. Before that, I moved five years of client tax records with zero data loss.",
+      to: "/work",
+      label: "See my experience",
     },
   ],
   approach: ["Problem", "Process", "System", "Data", "API", "Automation", "Agent", "Outcome"],

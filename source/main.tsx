@@ -1,10 +1,10 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
-import { BrowserRouter, Route, Routes } from "react-router-dom";
+import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
 import { ScrollManager } from "./github/ScrollManager";
 import { SiteFrame } from "./components/SiteFrame";
 import IndexPage from "./pages/_index";
-import StoryPage from "./pages/story";
+import AboutPage from "./pages/about";
 import WorkPage from "./pages/work";
 import ProjectsPage from "./pages/projects";
 import ContactPage from "./pages/contact";
@@ -19,7 +19,8 @@ createRoot(document.getElementById("root")!).render(
       <ScrollManager />
       <SiteFrame>
         <Routes>
-          <Route path="/story" element={<StoryPage />} />
+          <Route path="/about" element={<AboutPage />} />
+          <Route path="/story" element={<Navigate to="/about" replace />} />
           <Route path="/work" element={<WorkPage />} />
           <Route path="/projects" element={<ProjectsPage />} />
           <Route path="/contact" element={<ContactPage />} />

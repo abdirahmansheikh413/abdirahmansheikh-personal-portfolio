@@ -16,7 +16,7 @@ const files: Plugin = {
 const pages: Plugin = {
   name: "github-pages",
   closeBundle() {
-    for (const page of ["story", "work", "projects", "contact"]) {
+    for (const page of ["about", "story", "work", "projects", "contact"]) {
       mkdirSync(`dist/${page}`, { recursive: true });
       copyFileSync("dist/index.html", `dist/${page}/index.html`);
     }

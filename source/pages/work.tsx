@@ -10,7 +10,7 @@ const WorkPage = () => (
       name="description"
       content="Abdirahman Sheikh’s experience at North Star Signals and Georgia State, the tools he works with and where he used them, and his education."
     />
-    <PageHeader word="Work" title="Where it’s been tested">
+    <PageHeader word="Work" title="Experience, skills and education">
       <p>
         CIS student (Digital Innovation) at Georgia State University. I build practical technical solutions: automation
         pipelines, REST API integrations, AI-powered tools and analytics dashboards, with hands-on experience across
@@ -30,10 +30,6 @@ const WorkPage = () => (
             </ul>
           </Row>
         ))}
-        <blockquote>
-          I work at Georgia State’s Access &amp; Accommodations Center, helping students who learn differently get what
-          they need to succeed. I know that fight from the inside.
-        </blockquote>
       </section>
 
       <section>

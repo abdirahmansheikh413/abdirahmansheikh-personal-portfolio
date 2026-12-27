@@ -13,7 +13,7 @@ export const openSearch = (query = "") => window.dispatchEvent(new CustomEvent(O
 
 const pages: Entry[] = [
   { kind: "Page", title: "Home", detail: "Start here", to: "/", words: "" },
-  { kind: "Page", title: "Story", detail: "From noise to signal", to: "/story", words: "about me seizure surgery" },
+  { kind: "Page", title: "About", detail: "How I got here", to: "/about", words: "me background story" },
   {
     kind: "Page",
     title: "Work",

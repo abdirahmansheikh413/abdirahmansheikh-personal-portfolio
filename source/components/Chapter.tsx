@@ -6,7 +6,7 @@ import styles from "./Chapter.module.css";
 type ChapterProps = {
   /** The chapter name, drawn in signal lines. */
   word: string;
-  /** How clear the word gets: Noise never quite settles. */
+  /** How clear the word gets: Problem never quite settles. */
   clarity?: number;
   color?: number[];
   line?: string;

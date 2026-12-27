@@ -3,7 +3,7 @@ import { useLocation, useNavigate } from "react-router-dom";
 
 /** Links people may have saved from earlier versions of the site. */
 const moved: Record<string, string> = {
-  "#story": "/story",
+  "#story": "/about",
   "#work": "/work",
   "#experience": "/work",
   "#projects": "/projects",

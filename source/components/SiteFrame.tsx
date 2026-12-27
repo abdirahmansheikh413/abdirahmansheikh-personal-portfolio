@@ -9,7 +9,7 @@ import styles from "./SiteFrame.module.css";
 
 const pages = [
   ["/", "Home"],
-  ["/story", "Story"],
+  ["/about", "About"],
   ["/work", "Work"],
   ["/projects", "Projects"],
   ["/contact", "Contact"],
@@ -48,7 +48,7 @@ export const SiteFrame = ({ children }: { children?: ReactNode }) => (
     <main id="main">{children}</main>
     <footer className={styles.footer}>
       <div className={styles.inner}>
-        <p>© 2026 Abdirahman Sheikh, Tucker, GA. The story continues.</p>
+        <p>© 2026 Abdirahman Sheikh, Tucker, GA.</p>
         <p>
           <a href={`mailto:${siteData.email}`}>Email</a>
           <a href={siteData.linkedin}>LinkedIn</a>

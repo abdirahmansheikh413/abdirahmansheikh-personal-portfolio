@@ -13,8 +13,8 @@ const ProjectsPage = () => {
         name="description"
         content="Four systems by Abdirahman Sheikh that move information where it needs to go: a fleet platform, an outreach platform, a booking system and an AI recap generator."
       />
-      <PageHeader word="Built" title="What got through">
-        <p>Four signals that were getting lost, and what I built to carry each one.</p>
+      <PageHeader word="Projects" title="What I’ve built">
+        <p>Four jobs that were slow or manual, and the system I built for each one.</p>
       </PageHeader>
 
       <div className={styles.page}>
