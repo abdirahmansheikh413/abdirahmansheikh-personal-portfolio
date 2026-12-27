@@ -9,9 +9,9 @@
 
 .word {
   position: sticky;
-  top: 0;
-  height: 100vh;
-  height: 100svh;
+  top: var(--header-height);
+  height: calc(100vh - var(--header-height));
+  height: calc(100svh - var(--header-height));
   box-sizing: border-box;
   padding-block: var(--spacing-12);
   background: var(--background);
@@ -26,10 +26,11 @@
 }
 
 .story h2 {
+  font-family: var(--font-family-display);
   font-size: clamp(2.5rem, 6vw, 5rem);
   line-height: 0.98;
   letter-spacing: -0.03em;
-  font-weight: 700;
+  font-weight: 600;
   margin: 0 0 var(--spacing-3);
 }
 

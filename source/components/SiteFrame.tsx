@@ -1,8 +1,10 @@
 import type { ReactNode } from "react";
+import { Menu, Search } from "lucide-react";
 import { Link, NavLink } from "react-router-dom";
 import { siteData } from "../helpers/siteData";
 import { useTuneIn } from "../helpers/useTuneIn";
 import { SignalWord } from "./SignalWord";
+import { SiteSearch, openSearch } from "./SiteSearch";
 import styles from "./SiteFrame.module.css";
 
 const pages = [
@@ -34,8 +36,15 @@ export const SiteFrame = ({ children }: { children?: ReactNode }) => (
             Résumé
           </a>
         </nav>
+        <button type="button" className={styles.search} onClick={() => openSearch()}>
+          <Search size={18} aria-hidden="true" /> Search
+        </button>
+        <button type="button" className={styles.menu} onClick={() => openSearch()}>
+          <Menu size={20} aria-hidden="true" /> Menu
+        </button>
       </div>
     </header>
+    <SiteSearch />
     <main id="main">{children}</main>
     <footer className={styles.footer}>
       <div className={styles.inner}>
@@ -52,7 +61,7 @@ export const SiteFrame = ({ children }: { children?: ReactNode }) => (
 
 const TunedWord = ({ word }: { word: string }) => {
   const [clarity] = useTuneIn(1700);
-  return <SignalWord word={word} clarity={clarity} />;
+  return <SignalWord word={word} clarity={clarity} line="#2c55c4" />;
 };
 
 /** The blue band that opens every page except Home. Its word tunes in as you arrive. */

@@ -17,7 +17,7 @@
   cursor: pointer;
   min-height: 2.75rem;
   padding: var(--spacing-2) var(--spacing-4);
-  border: 2px solid var(--primary);
+  border: 1px solid var(--cable-idle);
   border-radius: var(--radius-md);
   color: var(--primary);
   font-weight: 500;
@@ -40,7 +40,7 @@
 }
 
 .page .note {
-  color: var(--accent);
+  color: var(--live);
   font-weight: 600;
 }
 
@@ -54,17 +54,17 @@
   gap: var(--spacing-6) clamp(2rem, 5vw, 5rem);
   align-items: start;
   padding-block: var(--spacing-6) clamp(4rem, 8vw, 7rem);
-  scroll-margin-top: var(--spacing-6);
+  scroll-margin-top: var(--header-height);
 }
 
 .project h2 {
+  font-family: var(--font-family-display);
   grid-column: 1 / -1;
   font-size: clamp(2.5rem, 8vw, 7rem);
   line-height: 0.92;
   letter-spacing: -0.04em;
-  font-weight: 700;
+  font-weight: 600;
   margin: 0;
-  color: var(--primary);
 }
 
 .visual a,
@@ -87,7 +87,7 @@
 
 .drawn {
   aspect-ratio: 1262 / 560;
-  background: var(--primary);
+  background: var(--brand);
 }
 
 .text p {
@@ -98,7 +98,7 @@
   font-size: clamp(1.75rem, 2.8vw, 2.5rem);
   line-height: 1.05;
   letter-spacing: -0.025em;
-  font-weight: 700;
+  font-weight: 600;
   text-wrap: balance;
 }
 
@@ -112,7 +112,7 @@
 }
 
 .text li::marker {
-  color: var(--accent);
+  color: var(--live);
 }
 
 .red {

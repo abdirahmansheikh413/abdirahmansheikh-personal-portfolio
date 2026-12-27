@@ -12,6 +12,10 @@ type SignalWordProps = {
   narrow?: string[];
   /** Space kept clear at each side, as a share of the width. */
   inset?: number;
+  /** Color of the thin lines between letters. Defaults to the letter color, fainter. */
+  line?: string;
+  /** Send pulses of light along the lines. */
+  pulses?: boolean;
   className?: string;
 };
 
@@ -22,15 +26,21 @@ const white = [255, 255, 255];
  * so the word can be read once the noise settles. The pointer stirs it up again.
  * Movement is slow and never flashes, and drawing stops when nothing is changing.
  */
-export const SignalWord = ({ word, clarity, from = white, to = white, narrow, inset = 0, className }: SignalWordProps) => {
+export const SignalWord = ({ word, clarity, from = white, to = white, narrow, inset = 0, line, pulses = false, className }: SignalWordProps) => {
   const canvas = useRef<HTMLCanvasElement>(null);
   const target = useRef(clarity);
+  const pulsing = useRef(pulses);
   const wake = useRef<() => void>(() => {});
 
   useEffect(() => {
     target.current = clarity;
     wake.current();
   }, [clarity]);
+
+  useEffect(() => {
+    pulsing.current = pulses;
+    wake.current();
+  }, [pulses]);
 
   useEffect(() => {
     const el = canvas.current;
@@ -44,6 +54,8 @@ export const SignalWord = ({ word, clarity, from = white, to = white, narrow, in
     let rows = 0;
     let columns = 0;
     let ink = new Float32Array(0);
+    let level = new Float32Array(0);
+    let packets: { row: number; x: number; speed: number; red: boolean }[] = [];
     let frame = 0;
     let time = 0;
     let shown = target.current;
@@ -91,6 +103,13 @@ export const SignalWord = ({ word, clarity, from = white, to = white, narrow, in
       });
       const pixels = pen.getImageData(0, 0, mask.width, mask.height).data;
       ink = new Float32Array(rows * columns);
+      level = new Float32Array(rows * columns);
+      packets = Array.from({ length: Math.min(9, Math.round(width / 110)) }, (_, i) => ({
+        row: Math.floor(((i * 0.618 + 0.13) % 1) * rows),
+        x: ((i * 0.37) % 1) * width,
+        speed: 70 + ((i * 53) % 80),
+        red: i % 4 === 1,
+      }));
       for (let r = 0; r < rows; r++) {
         for (let c = 0; c < columns; c++) {
           let sum = 0;
@@ -104,7 +123,8 @@ export const SignalWord = ({ word, clarity, from = white, to = white, narrow, in
       ctx.clearRect(0, 0, width, height);
       const noise = (1 - shown) ** 1.4;
       const mix = from.map((v, i) => Math.round(v + (to[i] - v) * shown));
-      ctx.fillStyle = `rgb(${mix.join(",")})`;
+      const letters = `rgb(${mix.join(",")})`;
+      ctx.lineWidth = 1;
       const top = new Float32Array(columns);
       const bottom = new Float32Array(columns);
       const reach = Math.min(150, width * 0.22);
@@ -128,16 +148,44 @@ export const SignalWord = ({ word, clarity, from = white, to = white, narrow, in
             y += wave * n * Math.min(64, height * 0.2);
             at = Math.max(0, Math.min(columns - 1, Math.round(c + (Math.sin(a * 3.1) * n * width * 0.16) / STEP)));
           }
-          const half = 0.45 + ink[r * columns + at] * (gap * 0.4 - 0.45);
+          const amount = ink[r * columns + at];
+          const half = amount < 0.04 ? 0 : 0.5 + amount * (gap * 0.4 - 0.5);
+          level[r * columns + c] = y;
           top[c] = y - half;
           bottom[c] = y + half;
         }
         ctx.beginPath();
+        ctx.moveTo(0, level[r * columns]);
+        for (let c = 1; c < columns; c++) ctx.lineTo(c * STEP, level[r * columns + c]);
+        ctx.strokeStyle = line ?? letters;
+        ctx.globalAlpha = line ? 1 : 0.45;
+        ctx.stroke();
+        ctx.globalAlpha = 1;
+        ctx.beginPath();
         ctx.moveTo(0, top[0]);
         for (let c = 1; c < columns; c++) ctx.lineTo(c * STEP, top[c]);
         for (let c = columns - 1; c >= 0; c--) ctx.lineTo(c * STEP, bottom[c]);
+        ctx.fillStyle = letters;
         ctx.fill();
       }
+      if (!pulsing.current || still) return;
+      const tail = Math.round(150 / STEP);
+      for (const p of packets) {
+        const head = Math.round(p.x / STEP);
+        ctx.strokeStyle = p.red ? "#ff4f6d" : "#6d9bff";
+        for (let k = 0; k < tail; k++) {
+          const c = head - k;
+          if (c < 1 || c >= columns) continue;
+          const amount = ink[p.row * columns + c];
+          ctx.globalAlpha = (1 - k / tail) ** 1.5;
+          ctx.lineWidth = Math.max(2.5, amount * gap * 0.8);
+          ctx.beginPath();
+          ctx.moveTo((c - 1) * STEP, level[p.row * columns + c - 1]);
+          ctx.lineTo(c * STEP + 0.5, level[p.row * columns + c]);
+          ctx.stroke();
+        }
+      }
+      ctx.globalAlpha = 1;
     };
 
     const tick = () => {
@@ -148,8 +196,17 @@ export const SignalWord = ({ word, clarity, from = white, to = white, narrow, in
       stir *= 0.965;
       if (stir < 0.002) stir = 0;
       time += 1 / 60;
+      if (pulsing.current) {
+        for (const p of packets) {
+          p.x += p.speed / 60;
+          if (p.x > width + 160) {
+            p.x = 0;
+            p.row = (p.row + 7) % rows;
+          }
+        }
+      }
       draw();
-      if (!still && visible && (shown !== target.current || shown < 0.995 || stir > 0)) start();
+      if (!still && visible && (shown !== target.current || shown < 0.995 || stir > 0 || pulsing.current)) start();
     };
     const start = () => {
       if (!frame) frame = requestAnimationFrame(tick);
@@ -187,7 +244,7 @@ export const SignalWord = ({ word, clarity, from = white, to = white, narrow, in
       watch.disconnect();
       el.removeEventListener("pointermove", move);
     };
-    // Colors, narrow and inset are constants at every call site.
+    // Colors, narrow, line and inset are constants at every call site.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [word]);
 

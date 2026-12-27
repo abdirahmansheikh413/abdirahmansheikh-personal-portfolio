@@ -1,5 +1,9 @@
 .panel {
   color: var(--foreground);
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: clamp(1rem, 3vw, 2.5rem);
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: var(--spacing-8) clamp(2rem, 5vw, 5rem);
@@ -10,8 +14,8 @@
   aspect-ratio: 1262 / 790;
   overflow: hidden;
   border-radius: var(--radius-md);
-  border: 3px solid var(--accent);
-  background: var(--primary);
+  border: 2px solid var(--live);
+  background: var(--brand);
   animation: arrive 600ms cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
@@ -84,7 +88,7 @@
 }
 
 .bay path.live {
-  stroke: var(--accent);
+  stroke: var(--live);
   stroke-width: 5;
   stroke-dasharray: 1;
   animation: plug 500ms ease-out;
@@ -92,7 +96,7 @@
 
 .pulse {
   fill: var(--card);
-  stroke: var(--accent);
+  stroke: var(--live);
   stroke-width: 2.5;
 }
 
@@ -151,8 +155,8 @@
 }
 
 .jack[aria-pressed="true"] i {
-  border-color: var(--accent);
-  background: var(--accent);
+  border-color: var(--live);
+  background: var(--live);
 }
 
 .jack:hover span {

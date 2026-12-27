@@ -68,8 +68,8 @@
 @keyframes light {
   50% {
     transform: scale(1.35);
-    background: var(--accent);
-    border-color: var(--accent);
+    background: var(--live);
+    border-color: var(--live);
   }
   to {
     background: var(--primary);
@@ -81,8 +81,8 @@
     transform: scale(1.6);
   }
   to {
-    background: var(--accent);
-    border-color: var(--accent);
+    background: var(--live);
+    border-color: var(--live);
   }
 }
 

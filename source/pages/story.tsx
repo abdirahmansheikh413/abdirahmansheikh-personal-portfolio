@@ -6,8 +6,8 @@ import { PageHeader } from "../components/SiteFrame";
 import { siteData } from "../helpers/siteData";
 import styles from "./story.module.css";
 
-const red = [198, 12, 48];
-const blue = [0, 57, 166];
+const red = [255, 79, 109];
+const blue = [143, 176, 255];
 
 /** Stays beside the chapters and clears as you read, from red noise to a blue signal. */
 const ClearingWord = ({ clarity }: { clarity: number }) => (

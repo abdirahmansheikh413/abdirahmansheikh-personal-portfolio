@@ -8,7 +8,8 @@ import StoryPage from "./pages/story";
 import WorkPage from "./pages/work";
 import ProjectsPage from "./pages/projects";
 import ContactPage from "./pages/contact";
-import "@fontsource-variable/bricolage-grotesque";
+import "@fontsource-variable/funnel-display";
+import "@fontsource-variable/funnel-sans";
 import "./github/reset.css";
 import "./base.css";
 
