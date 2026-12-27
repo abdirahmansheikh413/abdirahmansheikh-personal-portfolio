@@ -178,25 +178,6 @@ const projects: Project[] = [
       height: 337,
     },
   },
-  {
-    id: "recipe",
-    earlier: true,
-    lost: "The ingredients are there. The idea isn’t.",
-    name: "AI Recipe Tool",
-    job: "What to cook tonight",
-    title: "Meal suggestions via the OpenAI API",
-    role: "Developer, AI",
-    short: "Type in your ingredients and get recipes that fit your diet.",
-    hook: "Dinner, from whatever’s in the kitchen.",
-    story:
-      "Tell it the ingredients you have on hand and it suggests recipes.",
-    points: [
-      "A Python tool on the OpenAI API",
-      "Dietary filters for different needs",
-    ],
-    tools: ["Python", "OpenAI API", "HTML/CSS"],
-    word: "Recipes",
-  },
 ];
 
 export const siteData = {
@@ -241,7 +222,7 @@ export const siteData = {
     {
       name: "AI and automation",
       items: [
-        ["LLM integration: Anthropic and OpenAI APIs", "Partner Recap Generator, AI Recipe Tool"],
+        ["LLM integration: Anthropic and OpenAI APIs", "Partner Recap Generator, Telegram assistant"],
         ["n8n workflows", "Telegram assistant, North Star Signals"],
         ["REST APIs: Salesforce, HubSpot, Apollo, Clay", "North Star Signals"],
       ],
