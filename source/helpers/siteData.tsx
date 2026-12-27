@@ -76,11 +76,11 @@ const projects: Project[] = [
     title: "Booking and deposit system",
     kind: "web",
     role: "Lead developer, full-stack",
-    note: "Built and deployed. Online booking opens soon.",
-    short: "Instant quotes, a date calendar and online deposits for an event decor business.",
+    note: "Built and deployed. The business hasn’t launched yet.",
+    short: "Instant quotes, a date calendar and online deposits for my family’s event decor startup.",
     hook: "From “how much?” to a price range in about a minute.",
     story:
-      "My family started an event decor business. I designed and deployed the website and booking system behind it.",
+      "My family is starting an event decor business. I designed and deployed the website and booking system it will run on.",
     points: [
       "Instant quotes with a line-item breakdown",
       "A calendar that blocks dates already booked",
