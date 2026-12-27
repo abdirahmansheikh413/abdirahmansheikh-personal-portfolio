@@ -22,14 +22,16 @@ const IndexPage = () => (
     <section className={styles.hero}>
       <SignalHero />
       <div className={styles.intro}>
-        <p className={styles.lead}>
-          I grew up with signals that misfired. Now I fix the ones that get lost between business systems.
-        </p>
+        <div>
+          <h2 className={styles.lead}>Clear since 2015.</h2>
+          <p className={styles.silver}>
+            I grew up with signals that misfired. Now I fix the ones that get lost between business systems.
+          </p>
+        </div>
         <div>
           <p>
-            I’m <strong>Abdirahman Sheikh</strong>, a Computer Information Systems senior at Georgia State. I do systems
-            integration and automation: the pipelines, integrations and AI tools that get information where it needs to
-            go.
+            I’m a Computer Information Systems senior at Georgia State. I do systems integration and automation: the
+            pipelines, integrations and AI tools that get information where it needs to go.
           </p>
           <div className={styles.actions}>
             <Button asChild size="lg" variant="outline">

@@ -5,11 +5,11 @@ import { useTuneIn } from "../helpers/useTuneIn";
 import { SignalWord } from "./SignalWord";
 import styles from "./SignalHero.module.css";
 
-const headline = "Clear since 2015";
-const wide = ["Clear", "since 2015"];
-const narrow = ["Clear", "since", "2015"];
+const headline = "Abdirahman Sheikh";
+const wide = ["Abdirahman", "Sheikh"];
+const narrow = ["Abdi", "rahman", "Sheikh"];
 
-/** The headline, arriving as noise and settling into signal, with a dial to do it yourself. */
+/** His name, arriving as noise and settling into signal, with a dial to do it yourself. */
 export const SignalHero = ({ className }: { className?: string }) => {
   const [clarity, tune] = useTuneIn();
   const [playing, setPlaying] = useState(true);
@@ -30,7 +30,7 @@ export const SignalHero = ({ className }: { className?: string }) => {
             max={100}
             value={value}
             style={{ "--at": `${value}%` } as CSSProperties}
-            aria-label="Tune the headline from noise to signal"
+            aria-label="Tune the name from noise to signal"
             onChange={(e) => tune(Number(e.target.value) / 100)}
           />
           <span>Signal</span>
