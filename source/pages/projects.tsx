@@ -72,8 +72,14 @@ const ProjectsPage = () => {
                 ))}
               </ul>
               {p.image && (
-                <a className={styles.link} href={p.image.src} target="_blank" rel="noopener">
-                  See the workflow <ArrowUpRight size={18} aria-hidden="true" />
+                <a className={styles.shot} href={p.image.src} target="_blank" rel="noopener">
+                  <img
+                    src={p.image.src}
+                    alt={p.image.alt}
+                    width={p.image.width}
+                    height={p.image.height}
+                    loading="lazy"
+                  />
                 </a>
               )}
             </Row>

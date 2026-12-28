@@ -49,6 +49,30 @@
   border-color: var(--primary);
 }
 
+.shot {
+  display: block;
+  max-width: 56rem;
+  margin-top: var(--spacing-4);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+.shot:hover {
+  border-color: var(--primary);
+}
+
+.shot:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 3px;
+}
+
+.shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
 .visual img {
   display: block;
   width: 100%;
