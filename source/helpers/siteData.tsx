@@ -94,8 +94,8 @@ const projects: Project[] = [
     ],
     tools: ["Next.js 14", "TypeScript", "Supabase", "Stripe", "Tailwind", "Vercel"],
     image: {
-      src: "/_cdn/static/shot-luxe.jpg",
-      alt: "Luxe Decor instant quote page: event type and guest count on the left, a priced estimate on the right",
+      src: "/_cdn/static/shot-luxe-home.jpg",
+      alt: "Luxe Decor home page: the headline Welcome to Luxe Decor beside an arched photo of a candlelit table with draped curtains and flowers",
       width: 1262,
       height: 790,
     },
