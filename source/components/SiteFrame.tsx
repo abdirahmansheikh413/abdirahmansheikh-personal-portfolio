@@ -4,6 +4,7 @@ import { Link, NavLink } from "react-router-dom";
 import { siteData } from "../helpers/siteData";
 import { BigWord } from "./BigWord";
 import { Entrance } from "./Entrance";
+import { KeySounds } from "./KeySounds";
 import { SiteSearch, openSearch } from "./SiteSearch";
 import { Traces } from "./Traces";
 import styles from "./SiteFrame.module.css";
@@ -38,12 +39,15 @@ export const SiteFrame = ({ children }: { children?: ReactNode }) => (
             Résumé
           </a>
         </nav>
-        <button type="button" className={styles.search} onClick={() => openSearch()}>
-          <Search size={18} aria-hidden="true" /> Search
-        </button>
-        <button type="button" className={styles.menu} onClick={() => openSearch()}>
-          <Menu size={20} aria-hidden="true" /> Menu
-        </button>
+        <div className={styles.tools}>
+          <KeySounds />
+          <button type="button" className={styles.search} onClick={() => openSearch()}>
+            <Search size={18} aria-hidden="true" /> Search
+          </button>
+          <button type="button" className={styles.menu} onClick={() => openSearch()}>
+            <Menu size={20} aria-hidden="true" /> Menu
+          </button>
+        </div>
       </div>
     </header>
     <SiteSearch />

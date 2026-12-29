@@ -94,6 +94,11 @@
   font-weight: 600;
 }
 
+.tools {
+  display: flex;
+  gap: var(--spacing-2);
+}
+
 .search,
 .menu {
   all: unset;
@@ -136,6 +141,17 @@
 
   .menu {
     display: inline-flex;
+    padding-inline: var(--spacing-3);
+  }
+
+  .header .inner {
+    flex-wrap: nowrap;
+    gap: var(--spacing-2);
+  }
+
+  .home {
+    font-size: 1.125rem;
+    white-space: nowrap;
   }
 }
 
