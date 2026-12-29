@@ -133,7 +133,7 @@
 }
 
 /* On a phone the search box doubles as the menu: it lists every page when empty. */
-@media (max-width: 61rem) {
+@media (max-width: 63.5rem) {
   .header nav,
   .search {
     display: none;
