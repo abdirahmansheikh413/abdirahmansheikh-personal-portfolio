@@ -3,6 +3,7 @@ import { Menu, Search } from "lucide-react";
 import { Link, NavLink } from "react-router-dom";
 import { siteData } from "../helpers/siteData";
 import { BigWord } from "./BigWord";
+import { Entrance } from "./Entrance";
 import { SiteSearch, openSearch } from "./SiteSearch";
 import { Traces } from "./Traces";
 import styles from "./SiteFrame.module.css";
@@ -18,6 +19,7 @@ const pages = [
 /** Header, page and footer shared by every page. */
 export const SiteFrame = ({ children }: { children?: ReactNode }) => (
   <div className={styles.frame}>
+    <Entrance />
     <a href="#main" className={styles.skip}>
       Skip to content
     </a>
